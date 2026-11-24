@@ -1,0 +1,15 @@
+package com.tp_bank_ynpv.demo.domain.usecase;
+
+import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
+
+public class ClientExists {
+    private final ClientRepository clientRepository;
+
+    public ClientExists(ClientRepository clientRepository) {
+        this.clientRepository = clientRepository;
+    }
+
+    public boolean execute(String id) {
+        return clientRepository.existsById(id);
+    }
+}

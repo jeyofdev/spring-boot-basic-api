@@ -1,0 +1,18 @@
+package com.tp_bank_ynpv.demo.domain.usecase;
+
+import com.tp_bank_ynpv.demo.domain.model.Client;
+import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
+
+import java.util.List;
+
+public class ListClients {
+    private final ClientRepository clientRepository;
+
+    public ListClients(ClientRepository clientRepository) {
+        this.clientRepository = clientRepository;
+    }
+
+    public List<Client> execute() {
+        return clientRepository.findAll();
+    }
+}
