@@ -1,6 +1,6 @@
-package com.tp_bank_ynpv.demo.domain.usecase;
+package com.tp_bank_ynpv.demo.domain.usecase.client;
 
-import com.tp_bank_ynpv.demo.domain.ClientAlreadyExistsException;
+import com.tp_bank_ynpv.demo.domain.exception.ClientAlreadyExistsException;
 import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 
@@ -11,7 +11,7 @@ public class SaveClient {
         this.clientRepository = clientRepository;
     }
 
-    public Client execute(String firstName, String lastName) {
+    public Client run(String firstName, String lastName) {
         Client client = Client.save(firstName, lastName);
 
         if (clientRepository.existsByFirstNameAndLastName(
@@ -19,7 +19,8 @@ public class SaveClient {
                 client.lastName()
         )) {
             throw new ClientAlreadyExistsException(
-                    "Ce client existe déjà"
+                    "Ce client existe déjà",
+                    "firstName"
             );
         }
 

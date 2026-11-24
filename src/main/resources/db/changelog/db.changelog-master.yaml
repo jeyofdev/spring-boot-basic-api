@@ -24,3 +24,5 @@ databaseChangeLog:
                   type: VARCHAR(30)
                   constraints:
                     nullable: false
+  - include:
+      file: db/changelog/changes/002-create-accounts.yaml

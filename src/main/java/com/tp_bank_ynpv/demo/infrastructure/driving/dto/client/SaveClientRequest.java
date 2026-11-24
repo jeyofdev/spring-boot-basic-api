@@ -1,11 +1,11 @@
-package com.tp_bank_ynpv.demo.infrastructure.driving.dto;
+package com.tp_bank_ynpv.demo.infrastructure.driving.dto.client;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @Schema(description = "Requête de création d'un client")
-public record CreateClientRequest(
+public record SaveClientRequest(
         @Schema(description = "Prénom du client", example = "Jean")
         @NotBlank(message = "Le prénom est obligatoire")
         @Size(

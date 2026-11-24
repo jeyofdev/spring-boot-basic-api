@@ -1,6 +1,7 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
-import com.tp_bank_ynpv.demo.domain.ClientAlreadyExistsException;
+import com.tp_bank_ynpv.demo.domain.exception.AccountAlreadyExistsException;
+import com.tp_bank_ynpv.demo.domain.exception.ClientAlreadyExistsException;
 import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.ValidationErrorDTO;
 import org.springframework.http.HttpStatus;
@@ -34,7 +35,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ValidationErrorDTO> handleDemoNotFound(
             ClientNotFoundException ex
     ) {
-
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
@@ -42,7 +42,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ValidationErrorDTO> handleDemoExists(
             ClientAlreadyExistsException ex
     ) {
+        return buildResponse(HttpStatus.CONFLICT, ex.getMessage());
+    }
 
+    @ExceptionHandler(AccountAlreadyExistsException.class)
+    public ResponseEntity<ValidationErrorDTO> handleDemoExists(
+            AccountAlreadyExistsException ex
+    ) {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage());
     }
 
@@ -50,7 +56,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ValidationErrorDTO> handleGenericError(
             Exception ex
     ) {
-
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "Une erreur interne est survenue"
@@ -61,7 +66,6 @@ public class GlobalExceptionHandler {
             HttpStatus status,
             String message
     ) {
-
         ValidationErrorDTO response = new ValidationErrorDTO(
                 LocalDateTime.now(),
                 status.value(),
@@ -76,7 +80,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ValidationErrorDTO> handleInvalidJson(
             HttpMessageNotReadableException ex
     ) {
-
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "Le format JSON envoyé est invalide"

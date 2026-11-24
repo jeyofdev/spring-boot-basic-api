@@ -1,9 +1,9 @@
 package com.tp_bank_ynpv.demo.infrastructure.application.config;
 
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
-import com.tp_bank_ynpv.demo.domain.usecase.ClientExists;
-import com.tp_bank_ynpv.demo.domain.usecase.ListClients;
-import com.tp_bank_ynpv.demo.domain.usecase.SaveClient;
+import com.tp_bank_ynpv.demo.domain.usecase.client.ClientExists;
+import com.tp_bank_ynpv.demo.domain.usecase.client.ListClients;
+import com.tp_bank_ynpv.demo.domain.usecase.client.SaveClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

@@ -1,4 +1,4 @@
-package com.tp_bank_ynpv.demo.domain.usecase;
+package com.tp_bank_ynpv.demo.domain.usecase.client;
 
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 
@@ -9,7 +9,7 @@ public class ClientExists {
         this.clientRepository = clientRepository;
     }
 
-    public boolean execute(String id) {
+    public boolean run(String id) {
         return clientRepository.existsById(id);
     }
 }
