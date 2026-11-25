@@ -4,7 +4,7 @@ import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ClientExists;
-import com.tp_bank_ynpv.demo.domain.usecase.account.ListAccounts;
+import com.tp_bank_ynpv.demo.domain.usecase.account.AccountExistByClient;
 import com.tp_bank_ynpv.demo.domain.usecase.client.FindClient;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ListClients;
 import com.tp_bank_ynpv.demo.domain.usecase.client.SaveClient;
@@ -26,7 +26,7 @@ public class ClientController {
     private final SaveClient saveClient;
     private final ListClients listClients;
     private final ClientExists clientExists;
-    private final ListAccounts listAccounts;
+    private final AccountExistByClient listAccounts;
     private final FindClient findClient;
 
 
@@ -34,7 +34,7 @@ public class ClientController {
             SaveClient saveClient,
             ListClients listClients,
             ClientExists clientExists,
-            ListAccounts listAccounts,
+            AccountExistByClient listAccounts,
             FindClient findClient
     ) {
         this.saveClient = saveClient;

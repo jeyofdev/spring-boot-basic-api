@@ -26,6 +26,14 @@ public class JpaAccountRepository implements AccountRepository {
     }
 
     @Override
+    public List<Account> findAll() {
+        return repository.findAll()
+                .stream()
+                .map(this::toDomain)
+                .toList();
+    }
+
+    @Override
     public List<Account> findAllByClientId(String clientId) {
 
         return repository.findAllByClientId(clientId)

@@ -7,6 +7,7 @@ import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 import com.tp_bank_ynpv.demo.domain.type.AccountTypeEnum;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 

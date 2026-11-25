@@ -3,6 +3,7 @@ package com.tp_bank_ynpv.demo.domain.usecase.client;
 import com.tp_bank_ynpv.demo.domain.exception.ClientAlreadyExistsException;
 import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
+import org.springframework.stereotype.Component;
 
 public class SaveClient {
     private final ClientRepository clientRepository;

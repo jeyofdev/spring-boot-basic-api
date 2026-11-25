@@ -27,7 +27,7 @@
                     </p>
                 </div>
 
-                <a href="/client/new"
+                <a href="/clients/new"
                    class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">
                     + Nouveau client
                 </a>
@@ -110,10 +110,10 @@
                             <td class="whitespace-nowrap px-6 py-4 font-medium text-slate-900"
                                 th:text="${client.lastName}">Nom</td>
                             <td class="px-6 py-4 text-right">
-                                <a th:href="@{/client/{id}(id=${client.id})}"
+                                <a th:href="@{/clients/{id}(id=${client.id})}"
                                    class="inline-flex items-center text-blue-600 transition hover:text-blue-800"
                                    title="Voir les détails">
-                                    <i data-lucide="square-pen" class="h-5 w-5"></i>
+                                    <i data-lucide="eye" class="h-5 w-5"></i>
                                 </a>
                             </td>
                         </tr>

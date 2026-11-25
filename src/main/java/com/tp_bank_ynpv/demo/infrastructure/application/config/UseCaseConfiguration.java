@@ -1,6 +1,10 @@
 package com.tp_bank_ynpv.demo.infrastructure.application.config;
 
+import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
+import com.tp_bank_ynpv.demo.domain.usecase.account.AccountExistByClient;
+import com.tp_bank_ynpv.demo.domain.usecase.account.ListAccounts;
+import com.tp_bank_ynpv.demo.domain.usecase.account.SaveAccount;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ClientExists;
 import com.tp_bank_ynpv.demo.domain.usecase.client.FindClient;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ListClients;
@@ -29,5 +33,4 @@ public class UseCaseConfiguration {
     FindClient findClient(ClientRepository clientRepository) {
         return new FindClient(clientRepository);
     }
-
 }

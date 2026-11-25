@@ -1,5 +1,7 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.web;
 
+import com.tp_bank_ynpv.demo.domain.usecase.account.AccountExistByClient;
+import com.tp_bank_ynpv.demo.domain.usecase.account.ListAccounts;
 import com.tp_bank_ynpv.demo.domain.usecase.client.FindClient;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ListClients;
 import com.tp_bank_ynpv.demo.domain.usecase.client.SaveClient;
@@ -15,46 +17,58 @@ public class PageController {
     private final ListClients listClients;
     private final SaveClient saveClient;
     private final FindClient findClient;
+    private final AccountExistByClient listAccountsExistByClient;
+    private final ListAccounts listAccounts;
 
     public PageController(
             ListClients listClients,
             SaveClient saveClient,
-            FindClient findClient
+            FindClient findClient,
+            AccountExistByClient listAccountsExistByClient,
+            ListAccounts listAccounts
     ) {
         this.listClients = listClients;
         this.saveClient = saveClient;
         this.findClient = findClient;
+        this.listAccountsExistByClient = listAccountsExistByClient;
+        this.listAccounts =  listAccounts;
     }
 
 
     @GetMapping("/")
-    public String home(Model model) {
+    public String index(Model model) {
         model.addAttribute("clients", listClients.run());
         return "index";
     }
 
-    @GetMapping("/client")
+    @GetMapping("/clients")
     public String clientList(Model model) {
         model.addAttribute("clients", listClients.run());
-        return "client/index";
+        return "clients/index";
     }
 
-    @GetMapping("/client/{id}")
+    @GetMapping("/clients/{id}")
     public String clientDetails(@PathVariable String id,Model model) {
         return findClient.run(id)
                 .map(client -> {
                     model.addAttribute("client", client);
-                    return "client/details";
+
+                    model.addAttribute(
+                            "accounts",
+                            listAccountsExistByClient.run(id)
+                    );
+
+                    return "clients/details";
                 })
-                .orElse("redirect:/client");
+                .orElse("redirect:/clients");
     }
 
-    @GetMapping("/client/new")
+    @GetMapping("/clients/new")
     public String addClient() {
-        return "client/add";
+        return "clients/add";
     }
 
-    @PostMapping("/client/new")
+    @PostMapping("/clients/new")
     public String saveClient(
             @RequestParam String firstName,
             @RequestParam String lastName
@@ -62,5 +76,11 @@ public class PageController {
         saveClient.run(firstName, lastName);
 
         return "redirect:/";
+    }
+
+    @GetMapping("/accounts")
+    public String accountList(Model model) {
+        model.addAttribute("accounts", listAccounts.run());
+        return "accounts/index";
     }
 }
