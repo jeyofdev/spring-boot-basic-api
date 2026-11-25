@@ -53,19 +53,8 @@ public class PageController {
     }
 
     @GetMapping("/clients/{id}")
-    public String clientDetails(@PathVariable String id,Model model) {
-        return findClient.run(id)
-                .map(client -> {
-                    model.addAttribute("client", client);
-
-                    model.addAttribute(
-                            "accounts",
-                            listAccountsExistByClient.run(id)
-                    );
-
-                    return "clients/details";
-                })
-                .orElse("redirect:/clients");
+    public String clientDetails() {
+        return "clients/details";
     }
 
     @GetMapping("/clients/new")
