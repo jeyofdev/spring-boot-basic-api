@@ -67,9 +67,12 @@ public class PageController {
             @RequestParam String firstName,
             @RequestParam String lastName
     ) {
-        saveClient.run(firstName, lastName);
+        saveClient.run(
+                firstName.trim(),
+                lastName.trim()
+        );
 
-        return "redirect:/";
+        return "redirect:/clients";
     }
 
     @GetMapping("/clients/{id}/edit")
