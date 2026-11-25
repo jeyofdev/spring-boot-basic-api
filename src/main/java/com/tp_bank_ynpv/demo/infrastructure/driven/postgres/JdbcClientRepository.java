@@ -38,6 +38,23 @@ public class JdbcClientRepository implements ClientRepository {
     }
 
     @Override
+    public boolean updateById(String id, Client client) {
+
+        String sql = """
+            UPDATE clients
+            SET first_name = ?, last_name = ?
+            WHERE id = ?
+            """;
+
+        return jdbcTemplate.update(
+                sql,
+                client.firstName(),
+                client.lastName(),
+                id
+        ) > 0;
+    }
+
+    @Override
     public Optional<Client> findById(String id) {
 
         String sql = """

@@ -3,11 +3,8 @@ package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.model.Client;
-import com.tp_bank_ynpv.demo.domain.usecase.client.ClientExists;
+import com.tp_bank_ynpv.demo.domain.usecase.client.*;
 import com.tp_bank_ynpv.demo.domain.usecase.account.AccountExistByClient;
-import com.tp_bank_ynpv.demo.domain.usecase.client.FindClient;
-import com.tp_bank_ynpv.demo.domain.usecase.client.ListClients;
-import com.tp_bank_ynpv.demo.domain.usecase.client.SaveClient;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.client.ClientDTO;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.client.SaveClientRequest;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,6 +25,7 @@ public class ClientController {
     private final ClientExists clientExists;
     private final AccountExistByClient listAccounts;
     private final FindClient findClient;
+    private final UpdateClient updateClient;
 
 
     public ClientController(
@@ -35,13 +33,15 @@ public class ClientController {
             ListClients listClients,
             ClientExists clientExists,
             AccountExistByClient listAccounts,
-            FindClient findClient
+            FindClient findClient,
+            UpdateClient updateClient
     ) {
         this.saveClient = saveClient;
         this.listClients = listClients;
         this.clientExists = clientExists;
         this.listAccounts = listAccounts;
         this.findClient = findClient;
+        this.updateClient = updateClient;
     }
 
     @PostMapping
@@ -57,6 +57,29 @@ public class ClientController {
         );
 
         return toDTO(client);
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Modifier un client")
+    @ApiResponse(responseCode = "204", description = "Client modifié")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Client introuvable")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void update(
+            @PathVariable String id,
+            @Valid @RequestBody SaveClientRequest request
+    ) {
+        Client client = new Client(
+                id,
+                request.firstName(),
+                request.lastName()
+        );
+
+        boolean updated = updateClient.run(id, client);
+
+        if (!updated) {
+            throw new ClientNotFoundException(id);
+        }
     }
 
     @GetMapping

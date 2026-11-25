@@ -115,6 +115,12 @@
                                    title="Voir les détails">
                                     <i data-lucide="eye" class="h-5 w-5"></i>
                                 </a>
+
+                                <a th:href="@{/clients/{id}/edit(id=${client.id})}"
+                                   class="inline-flex items-center text-green-600 transition hover:text-green-800"
+                                   title="modilfier le client">
+                                    <i data-lucide="pencil" class="h-5 w-5"></i>
+                                </a>
                             </td>
                         </tr>
 

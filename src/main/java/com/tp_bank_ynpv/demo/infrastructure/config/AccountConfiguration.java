@@ -5,6 +5,7 @@ import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 import com.tp_bank_ynpv.demo.domain.usecase.account.AccountExistByClient;
 import com.tp_bank_ynpv.demo.domain.usecase.account.ListAccounts;
 import com.tp_bank_ynpv.demo.domain.usecase.account.SaveAccount;
+import com.tp_bank_ynpv.demo.domain.usecase.client.UpdateClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -18,6 +19,11 @@ public class AccountConfiguration {
 
     ) {
         return new SaveAccount(accountRepository, clientRepository);
+    }
+
+    @Bean
+    public UpdateClient updateClient(ClientRepository clientRepository) {
+        return new UpdateClient(clientRepository);
     }
 
     @Bean
