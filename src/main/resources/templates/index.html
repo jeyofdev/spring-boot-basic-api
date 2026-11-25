@@ -1,0 +1,19 @@
+<head th:replace="~{fragments/head :: head('Dashboard')}"></head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></aside>
+
+    <!-- Main content -->
+    <main class="min-w-0 flex-1">
+        <!-- Header -->
+        <div th:replace="~{fragments/header :: header}"></div>
+    </main>
+</div>
+
+<th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
+
+</body>

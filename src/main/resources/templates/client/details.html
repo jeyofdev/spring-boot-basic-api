@@ -1,0 +1,172 @@
+<head th:replace="~{fragments/head :: head('client')}"></head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/sidebar :: sidebar('client')}"></aside>
+
+  <!-- Main -->
+  <main class="min-w-0 flex-1">
+
+    <!-- Header -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="mx-auto max-w-7xl space-y-8 p-6 md:p-10">
+
+      <!-- Breadcrumb -->
+      <a href="/client"
+         class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600">
+        ← Retour à la liste des clients
+      </a>
+
+      <!-- Title -->
+      <section class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+            Fiche client
+          </h2>
+          <p class="mt-1 text-sm text-slate-500">
+            Consultez les informations personnelles de votre client.
+          </p>
+        </div>
+
+        <span class="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">
+          ● Client enregistré
+        </span>
+      </section>
+
+      <!-- Profile -->
+      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Profile header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-8 text-white">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+
+            <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 text-3xl font-bold">
+              <span th:text="${#strings.substring(client.firstName, 0, 1)}">J</span>
+            </div>
+
+            <div>
+              <p class="text-sm text-blue-100">Client TP Bank</p>
+
+              <h3 class="mt-1 text-2xl font-bold"
+                  th:text="${client.firstName + ' ' + client.lastName}">
+                Jean Dupont
+              </h3>
+
+              <p class="mt-2 text-sm text-blue-100">
+                Référence client :
+                <span class="font-mono font-semibold"
+                      th:text="${client.id}">001</span>
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Personal information -->
+        <div class="p-6 md:p-8">
+
+          <div class="mb-7">
+            <h3 class="text-lg font-bold text-slate-900">
+              Informations personnelles
+            </h3>
+            <p class="mt-1 text-sm text-slate-500">
+              Informations générales du client.
+            </p>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+            <div class="rounded-xl border border-slate-200 p-5">
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-600">
+                #
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Identifiant
+              </p>
+              <p class="mt-2 font-mono text-lg font-semibold text-slate-900"
+                 th:text="${client.id}">
+                001
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-5">
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-lg text-violet-600">
+                ♙
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Prénom
+              </p>
+              <p class="mt-2 text-lg font-semibold text-slate-900"
+                 th:text="${client.firstName}">
+                Jean
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-5">
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-lg text-amber-600">
+                ♙
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Nom
+              </p>
+              <p class="mt-2 text-lg font-semibold text-slate-900"
+                 th:text="${client.lastName}">
+                Dupont
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Accounts -->
+      <section id="accounts"
+               class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <div class="flex flex-col justify-between gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-center">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">
+              Comptes bancaires
+            </h3>
+            <p class="mt-1 text-sm text-slate-500">
+              Comptes associés à ce client.
+            </p>
+          </div>
+
+          <span class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                        Fonctionnalité à venir
+                    </span>
+        </div>
+
+        <div class="px-6 py-14 text-center">
+
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-2xl text-slate-500">
+            ▤
+          </div>
+
+          <h4 class="mt-5 font-semibold text-slate-800">
+            Aucun compte affiché
+          </h4>
+
+          <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">
+            Les comptes bancaires associés à ce client seront affichés dans cette section.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="border-t border-slate-200 pt-6 text-center text-xs text-slate-400">
+        TP Bank · Application de gestion bancaire
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
+</body>

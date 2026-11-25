@@ -2,6 +2,7 @@ package com.tp_bank_ynpv.demo.infrastructure.application.config;
 
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ClientExists;
+import com.tp_bank_ynpv.demo.domain.usecase.client.FindClient;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ListClients;
 import com.tp_bank_ynpv.demo.domain.usecase.client.SaveClient;
 import org.springframework.context.annotation.Bean;
@@ -23,4 +24,10 @@ public class UseCaseConfiguration {
     ClientExists clientExists(ClientRepository clientRepository) {
         return new ClientExists(clientRepository);
     }
+
+    @Bean
+    FindClient findClient(ClientRepository clientRepository) {
+        return new FindClient(clientRepository);
+    }
+
 }

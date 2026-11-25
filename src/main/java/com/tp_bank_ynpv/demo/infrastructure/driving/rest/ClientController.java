@@ -1,9 +1,11 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
+import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ClientExists;
 import com.tp_bank_ynpv.demo.domain.usecase.account.ListAccounts;
+import com.tp_bank_ynpv.demo.domain.usecase.client.FindClient;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ListClients;
 import com.tp_bank_ynpv.demo.domain.usecase.client.SaveClient;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.client.ClientDTO;
@@ -18,24 +20,28 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/clients")
+@RequestMapping("/api/clients")
 @Tag(name = "Clients", description = "Gestion des clients")
 public class ClientController {
     private final SaveClient saveClient;
     private final ListClients listClients;
     private final ClientExists clientExists;
     private final ListAccounts listAccounts;
+    private final FindClient findClient;
+
 
     public ClientController(
             SaveClient saveClient,
             ListClients listClients,
             ClientExists clientExists,
-            ListAccounts listAccounts
+            ListAccounts listAccounts,
+            FindClient findClient
     ) {
         this.saveClient = saveClient;
         this.listClients = listClients;
         this.clientExists = clientExists;
         this.listAccounts = listAccounts;
+        this.findClient = findClient;
     }
 
     @PostMapping
@@ -84,5 +90,18 @@ public class ClientController {
                 client.lastName(),
                 List.of()
         );
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Récupérer un client par son identifiant")
+    @ApiResponse(responseCode = "200", description = "Client trouvé")
+    @ApiResponse(responseCode = "404", description = "Client introuvable")
+    public ClientDTO findById(@PathVariable String id) {
+        Client client = findClient.run(id)
+                .orElseThrow(() -> new ClientNotFoundException(id));
+
+        List<Account> accounts = listAccounts.run(client.id());
+
+        return ClientDTO.from(client, accounts);
     }
 }

@@ -19,6 +19,7 @@ import java.util.List;
 
 @Tag(name = "Comptes", description = "Gestion des comptes clients")
 @RestController
+@RequestMapping("/api")
 public class AccountController {
     private final ClientRepository clientRepository;
 
