@@ -10,6 +10,8 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDateTime;
 
@@ -84,5 +86,15 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST,
                 "Le format JSON envoyé est invalide"
         );
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ModelAndView handleNotFound(NoResourceFoundException exception) {
+
+        ModelAndView modelAndView = new ModelAndView("error/404");
+
+        modelAndView.setStatus(HttpStatus.NOT_FOUND);
+
+        return modelAndView;
     }
 }

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Page introuvable')}"></head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+<div class="flex min-h-screen items-center justify-center px-6 py-12">
+
+    <main class="w-full max-w-lg text-center">
+
+        <!-- Illustration -->
+        <div class="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-3xl bg-blue-50 text-blue-600">
+            <i data-lucide="badge-question-mark" class="h-12 w-12"></i>
+        </div>
+
+        <!-- Error code -->
+        <p class="text-8xl font-extrabold tracking-tight text-blue-600">
+            404
+        </p>
+
+        <!-- Title -->
+        <h1 class="mt-6 text-3xl font-bold tracking-tight text-slate-900">
+            Page introuvable
+        </h1>
+
+        <!-- Description -->
+        <p class="mx-auto mt-4 max-w-md text-base leading-7 text-slate-500">
+            Oups ! La page que vous recherchez n'existe pas,
+            a été déplacée ou n'est plus disponible.
+        </p>
+
+        <!-- Actions -->
+        <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+
+            <a href="/"
+               class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+                <i data-lucide="house" class="h-4 w-4"></i>
+                Retour à l'accueil
+            </a>
+
+            <button type="button"
+                    onclick="history.back()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+                <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                Page précédente
+            </button>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="mt-16 text-xs text-slate-400">
+            Une erreur ? Vérifiez l'adresse ou retournez à l'accueil.
+        </p>
+
+    </main>
+
+</div>
+
+<!-- Scripts -->
+<th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
+
+</body>
+</html>
