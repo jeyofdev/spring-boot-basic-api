@@ -14,78 +14,110 @@
     <!-- Header -->
     <div th:replace="~{fragments/header :: header}"></div>
 
-    <div class="mb-10 p-6 md:p-10">
-      <a href="/clients" class="text-sm text-slate-500 hover:text-blue-600">
+    <div class="mx-auto max-w-7xl p-6 md:p-10">
+
+      <!-- Breadcrumb -->
+      <a href="/clients"
+         class="text-sm font-medium text-slate-500 transition hover:text-blue-600">
         ← Retour aux clients
       </a>
 
-      <h2 class="mt-4 text-3xl font-bold tracking-tight">
-        Modifier un client
-      </h2>
+      <!-- Title -->
+      <div class="mb-10 mt-4">
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+          Modifier un client
+        </h2>
 
-      <p class="mt-2 text-slate-500">
-        Modifiez les informations du client.
-      </p>
+        <p class="mt-2 text-slate-500">
+          Modifiez les informations du client.
+        </p>
+      </div>
+
+      <!-- Formulaire -->
+      <section class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+
+        <form th:action="@{/clients/{id}/edit(id=${client.id})}"
+              method="post"
+              class="space-y-6"
+              x-data="clientForm()"
+              @submit="updateClient()">
+
+          <!-- Prénom -->
+          <div>
+            <label for="firstName"
+                   class="mb-2 block text-sm font-semibold text-slate-700">
+              Prénom
+            </label>
+
+            <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    th:value="${client.firstName}"
+                    x-model.trim="client.firstName"
+                    placeholder="Jean"
+                    required
+                    maxlength="100"
+                    autocomplete="given-name"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+            >
+          </div>
+
+          <!-- Nom -->
+          <div>
+            <label for="lastName"
+                   class="mb-2 block text-sm font-semibold text-slate-700">
+              Nom
+            </label>
+
+            <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    th:value="${client.lastName}"
+                    x-model.trim="client.lastName"
+                    placeholder="Dupont"
+                    required
+                    maxlength="100"
+                    autocomplete="family-name"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+            >
+          </div>
+
+          <!-- Actions -->
+          <div class="flex justify-end gap-3 border-t border-slate-100 pt-6">
+
+            <a th:href="@{/clients/{id}(id=${client.id})}"
+               class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+              Annuler
+            </a>
+
+            <button
+                    type="submit"
+                    :disabled="!isValid || saving"
+                    class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
+
+
+                                Enregistrer les modifications
+
+
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
     </div>
 
-    <!-- Formulaire -->
-    <section class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-
-      <form th:action="@{/clients/{id}/edit(id=${client.id})}"
-            method="post"
-            class="space-y-6">
-
-        <div>
-          <label for="firstName"
-                 class="mb-2 block text-sm font-semibold text-slate-700">
-            Prénom
-          </label>
-
-          <input
-                  type="text"
-                  id="firstName"
-                  name="firstName"
-                  th:value="${client.firstName}"
-                  required
-                  class="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
-          >
-        </div>
-
-        <div>
-          <label for="lastName"
-                 class="mb-2 block text-sm font-semibold text-slate-700">
-            Nom
-          </label>
-
-          <input
-                  type="text"
-                  id="lastName"
-                  name="lastName"
-                  th:value="${client.lastName}"
-                  required
-                  class="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
-          >
-        </div>
-
-        <div class="flex justify-end gap-3 border-t border-slate-100 pt-6">
-          <a th:href="@{/clients/{id}(id=${client.id})}"
-             class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">
-            Annuler
-          </a>
-
-          <button
-                  type="submit"
-                  class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">
-            Enregistrer les modifications
-          </button>
-        </div>
-
-      </form>
-
-    </section>
-
   </main>
+
 </div>
 
+<!-- Scripts -->
 <th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
+<script defer src="/js/clients/edit.js"></script>
+
 </body>
