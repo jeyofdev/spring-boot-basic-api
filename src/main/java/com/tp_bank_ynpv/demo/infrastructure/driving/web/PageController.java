@@ -117,4 +117,9 @@ public class PageController {
     public String register() {
         return "auth/register";
     }
+
+    @GetMapping("/clients/{id}/accounts/new")
+    public String addAccount(@PathVariable String id) {
+        return "accounts/add";
+    }
 }

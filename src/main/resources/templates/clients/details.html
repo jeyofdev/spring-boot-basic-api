@@ -28,6 +28,7 @@
 
       <!-- Title -->
       <section class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+
         <div>
           <h2 class="text-2xl font-bold tracking-tight text-slate-900">
             Fiche client
@@ -41,6 +42,7 @@
                     <i data-lucide="check-circle" class="mr-1 inline h-4 w-4"></i>
                     Client enregistré
                 </span>
+
       </section>
 
       <!-- Profile -->
@@ -88,6 +90,7 @@
 
             <!-- ID -->
             <div class="rounded-xl border border-slate-200 p-5">
+
               <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                 <i data-lucide="fingerprint" class="h-5 w-5"></i>
               </div>
@@ -100,10 +103,12 @@
                  class="mt-2 break-all font-mono text-lg font-semibold text-slate-900">
                 Chargement...
               </p>
+
             </div>
 
             <!-- First name -->
             <div class="rounded-xl border border-slate-200 p-5">
+
               <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
                 <i data-lucide="user" class="h-5 w-5"></i>
               </div>
@@ -116,10 +121,12 @@
                  class="mt-2 text-lg font-semibold text-slate-900">
                 Chargement...
               </p>
+
             </div>
 
             <!-- Last name -->
             <div class="rounded-xl border border-slate-200 p-5">
+
               <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                 <i data-lucide="user-round" class="h-5 w-5"></i>
               </div>
@@ -132,6 +139,7 @@
                  class="mt-2 text-lg font-semibold text-slate-900">
                 Chargement...
               </p>
+
             </div>
 
           </div>
@@ -153,11 +161,21 @@
             </p>
           </div>
 
-          <span id="accountsCount"
-                class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-                        0 compte(s)
-                    </span>
+          <div class="flex flex-wrap items-center gap-3">
 
+            <a id="addAccountLink"
+               href="#"
+               class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+              <i data-lucide="plus" class="h-4 w-4"></i>
+              Ajouter un compte
+            </a>
+
+            <span id="accountsCount"
+                  class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                            0 compte(s)
+                        </span>
+
+          </div>
         </div>
 
         <!-- Accounts table -->
@@ -199,20 +217,22 @@
 <!-- Scripts -->
 <th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
 
-<script th:inline="javascript">
-  /*
-   * Vérification de l'authentification JWT.
-   */
+<script>
+
+  /* Authentification */
   const token = localStorage.getItem("token");
 
   if (!token) {
     window.location.replace("/auth/login");
   }
 
-  /*
-   * Requête API avec authentification JWT.
-   */
+  /* Identifiant client depuis /clients/{id} */
+  const pathSegments = window.location.pathname.split("/").filter(Boolean);
+  const clientId = pathSegments[1];
+
+  /* Requête API */
   async function apiFetch(url) {
+
     const response = await fetch(url, {
       method: "GET",
       headers: {
@@ -222,9 +242,7 @@
     });
 
     if (response.status === 401 || response.status === 403) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      window.location.replace("/auth/login");
+      handleUnauthorized();
       throw new Error("Session expirée.");
     }
 
@@ -235,28 +253,30 @@
     return response.json();
   }
 
-  /*
-   * Récupération d'un client depuis l'API.
-   */
+  /* Gestion de l'expiration de session */
+  function handleUnauthorized() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.replace("/auth/login");
+  }
+
+  /* Récupération du client */
   async function fetchClient(clientId) {
     return apiFetch(`/api/clients/${encodeURIComponent(clientId)}`);
   }
 
-  /*
-   * Récupération des comptes associés au client.
-   */
+  /* Récupération des comptes */
   async function fetchAccounts(clientId) {
     return apiFetch(`/api/clients/${encodeURIComponent(clientId)}/accounts`);
   }
 
-  /*
-   * Affichage des informations du client.
-   */
+  /* Affichage du client */
   function renderClient(client) {
+
     const { id, firstName, lastName } = client;
 
     document.querySelector("#clientInitial").textContent =
-            firstName.charAt(0).toUpperCase();
+            firstName?.charAt(0).toUpperCase() || "?";
 
     document.querySelector("#clientName").textContent =
             `${firstName} ${lastName}`;
@@ -271,10 +291,9 @@
     document.querySelector("#clientLastName").textContent = lastName;
   }
 
-  /*
-   * Affichage du message d'erreur dans le tableau.
-   */
+  /* Message d'erreur */
   function renderAccountsError(message) {
+
     const tbody = document.querySelector("#accountsTableBody");
 
     tbody.replaceChildren();
@@ -290,20 +309,27 @@
     tbody.appendChild(row);
   }
 
-  /*
-   * Affichage de l'état vide.
-   */
+  /* État vide */
   function renderEmptyAccounts() {
-    renderAccountsError("Aucun compte pour le moment.");
 
-    document.querySelector("#accountsTableBody td").className =
-            "px-6 py-14 text-center text-slate-400";
+    const tbody = document.querySelector("#accountsTableBody");
+
+    tbody.replaceChildren();
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 4;
+    cell.className = "px-6 py-14 text-center text-slate-400";
+    cell.textContent = "Aucun compte pour le moment.";
+
+    row.appendChild(cell);
+    tbody.appendChild(row);
   }
 
-  /*
-   * Création d'une cellule sécurisée.
-   */
+  /* Création d'une cellule */
   function createCell(value, className = "") {
+
     const cell = document.createElement("td");
 
     cell.className = className;
@@ -312,10 +338,9 @@
     return cell;
   }
 
-  /*
-   * Affichage des comptes bancaires.
-   */
+  /* Affichage des comptes */
   function renderAccounts(accounts) {
+
     const tbody = document.querySelector("#accountsTableBody");
 
     document.querySelector("#accountsCount").textContent =
@@ -329,6 +354,7 @@
     }
 
     accounts.forEach(account => {
+
       const row = document.createElement("tr");
 
       row.className = "transition hover:bg-slate-50";
@@ -363,21 +389,20 @@
     });
   }
 
-  /*
-   * Initialisation de la page.
-   */
+  /* Initialisation */
   async function initClientDetails() {
-    const clientId = window.location.pathname
-            .split("/")
-            .filter(Boolean)
-            .pop();
 
-    if (!clientId || clientId === "details") {
+    if (!clientId) {
       window.location.replace("/clients");
       return;
     }
 
+    /* Lien dynamique vers la création de compte */
+    document.querySelector("#addAccountLink").href =
+            `/clients/${encodeURIComponent(clientId)}/accounts/new`;
+
     try {
+
       const [client, accounts] = await Promise.all([
         fetchClient(clientId),
         fetchAccounts(clientId)
@@ -387,15 +412,14 @@
       renderAccounts(accounts);
 
     } catch (error) {
+
       console.error("Erreur :", error);
 
       if (error.message === "Session expirée.") {
         return;
       }
 
-      renderAccountsError(
-              "Impossible de charger les données."
-      );
+      renderAccountsError("Impossible de charger les données.");
 
       document.querySelector("#clientName").textContent =
               "Client introuvable";
@@ -408,14 +432,15 @@
     }
   }
 
-  /*
-   * Démarrage après chargement du DOM.
-   */
+  /* Démarrage */
   document.addEventListener("DOMContentLoaded", () => {
+
     if (token) {
       initClientDetails();
     }
+
   });
+
 </script>
 
 </body>

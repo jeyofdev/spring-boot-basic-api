@@ -7,6 +7,7 @@ import com.tp_bank_ynpv.demo.infrastructure.driving.dto.ValidationErrorDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -108,5 +109,15 @@ public class GlobalExceptionHandler {
         );
 
         return buildResponse(status, ex.getReason());
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ValidationErrorDTO> handleMethodNotAllowed(
+            HttpRequestMethodNotSupportedException ex
+    ) {
+        return buildResponse(
+                HttpStatus.METHOD_NOT_ALLOWED,
+                "Méthode HTTP non autorisée pour cette URL"
+        );
     }
 }

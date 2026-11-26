@@ -1,4 +1,3 @@
-
 package com.tp_bank_ynpv.demo.infrastructure.config;
 
 import com.tp_bank_ynpv.demo.infrastructure.driven.security.JwtAuthenticationFilter;
@@ -16,7 +15,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
-
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
@@ -24,44 +22,32 @@ public class SecurityConfiguration {
     ) throws Exception {
 
         return http
-
-                // Désactivation CSRF : authentification JWT stateless
+                // pas de protection CSRF par session
                 .csrf(AbstractHttpConfigurer::disable)
 
-                // Aucune session HTTP
+                // Pas de session HTTP
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
 
-                // Gestion des autorisations
+                // Routes accessibles sans authentification
                 .authorizeHttpRequests(auth -> auth
 
-                        // Pages HTML accessibles sans authentification
+                        // Pages accessibles sans authentification
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/",
                                 "/auth/login",
                                 "/auth/register",
                                 "/clients",
-                                "/clients/**"
-                        ).permitAll()
-
-                        // Ressources statiques
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/css/**",
-                                "/js/**",
-                                "/images/**",
-                                "/assets/**",
-                                "/webjars/**",
-                                "/favicon.ico"
+                                "/clients/**",
+                                "/accounts/**"
                         ).permitAll()
 
                         // Endpoints d'authentification
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/auth/login",
-                                "/auth/register"
+                                "/auth/register",
+                                "/auth/login"
                         ).permitAll()
 
                         // Swagger
@@ -71,24 +57,20 @@ public class SecurityConfiguration {
                                 "/v3/api-docs/**"
                         ).permitAll()
 
-                        // Toutes les API nécessitent un JWT valide
-                        .requestMatchers("/api/**").authenticated()
-
-                        // Toute autre route reste protégée
+                        // Le reste nécessite un JWT valide
                         .anyRequest().authenticated()
                 )
 
-                // Désactivation HTTP Basic et formulaire Spring Security
+                // Désactivation des authentifications automatiques
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
 
-                // Filtre JWT avant UsernamePasswordAuthenticationFilter
+                // Ajout du filtre JWT avant le filtre d'authentification classique
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
                 )
 
-                // Gestion des erreurs d'authentification
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint((request, response, authException) -> {
                             response.sendError(
