@@ -1,7 +1,9 @@
 package com.tp_bank_ynpv.demo.infrastructure.application.config;
 
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
+import com.tp_bank_ynpv.demo.domain.port.PasswordVerifier;
 import com.tp_bank_ynpv.demo.domain.port.UserRepository;
+import com.tp_bank_ynpv.demo.domain.usecase.auth.LoginUser;
 import com.tp_bank_ynpv.demo.domain.usecase.auth.RegisterUser;
 import com.tp_bank_ynpv.demo.domain.usecase.client.ClientExists;
 import com.tp_bank_ynpv.demo.domain.usecase.client.FindClient;
@@ -39,4 +41,13 @@ public class UseCaseConfiguration {
                 userRepository
         );
     }
+
+    @Bean
+    public LoginUser loginUser(
+            UserRepository userRepository,
+            PasswordVerifier passwordVerifier
+    ) {
+        return new LoginUser(userRepository, passwordVerifier);
+    }
+
 }

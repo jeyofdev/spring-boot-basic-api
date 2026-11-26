@@ -8,16 +8,17 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "users")
 public class UserEntity {
+
     @Id
     private String id;
 
-    @Column(nullable = false)
+    @Column(name = "client_id", nullable = false)
     private String clientId;
 
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
     protected UserEntity() {

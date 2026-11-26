@@ -10,6 +10,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -96,5 +97,16 @@ public class GlobalExceptionHandler {
         modelAndView.setStatus(HttpStatus.NOT_FOUND);
 
         return modelAndView;
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ValidationErrorDTO> handleResponseStatus(
+            ResponseStatusException ex
+    ) {
+        HttpStatus status = HttpStatus.valueOf(
+                ex.getStatusCode().value()
+        );
+
+        return buildResponse(status, ex.getReason());
     }
 }

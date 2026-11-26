@@ -8,10 +8,10 @@ import java.util.Optional;
 
 @Repository
 public class JpaUserSpringRepository implements UserRepository {
-    private final JpaUserRepository jpaUseRepository;
+    private final JpaUserRepository jpaUserRepository;
 
     public JpaUserSpringRepository(JpaUserRepository jpaUseRepository) {
-        this.jpaUseRepository = jpaUseRepository;
+        this.jpaUserRepository = jpaUseRepository;
     }
 
     @Override
@@ -23,12 +23,12 @@ public class JpaUserSpringRepository implements UserRepository {
                 user.passwordHash()
         );
 
-        jpaUseRepository.save(entity);
+        jpaUserRepository.save(entity);
     }
 
     @Override
     public Optional<User> findByEmail(String email) {
-        return jpaUseRepository.findByEmail(email)
+        return jpaUserRepository.findByEmail(email)
                 .map(entity -> new User(
                         entity.getId(),
                         entity.getClientId(),
@@ -39,6 +39,6 @@ public class JpaUserSpringRepository implements UserRepository {
 
     @Override
     public boolean existsByEmail(String email) {
-        return jpaUseRepository.existsByEmail(email);
+        return jpaUserRepository.existsByEmail(email);
     }
 }

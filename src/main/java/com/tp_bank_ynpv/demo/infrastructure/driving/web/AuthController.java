@@ -1,7 +1,10 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.web;
 
 import com.tp_bank_ynpv.demo.domain.model.User;
+import com.tp_bank_ynpv.demo.domain.usecase.auth.LoginUser;
 import com.tp_bank_ynpv.demo.domain.usecase.auth.RegisterUser;
+import com.tp_bank_ynpv.demo.infrastructure.driving.dto.web.LoginRequestDTO;
+import com.tp_bank_ynpv.demo.infrastructure.driving.dto.web.LoginResponseDTO;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.web.RegisterRequest;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.web.RegisterResponseDTO;
 import jakarta.validation.Valid;
@@ -19,13 +22,17 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/auth")
 public class AuthController {
     private final RegisterUser registerUser;
+    private final LoginUser loginUser;
     private final PasswordEncoder passwordEncoder;
+
 
     public AuthController(
             RegisterUser registerUser,
+            LoginUser loginUser,
             PasswordEncoder passwordEncoder
     ) {
         this.registerUser = registerUser;
+        this.loginUser = loginUser;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -60,6 +67,32 @@ public class AuthController {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     exception.getMessage()
+            );
+        }
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponseDTO> login(
+            @RequestBody LoginRequestDTO request
+    ) {
+        try {
+            User user = loginUser.run(
+                    request.email(),
+                    request.password()
+            );
+
+            LoginResponseDTO response = new LoginResponseDTO(
+                    user.id(),
+                    user.clientId(),
+                    user.email()
+            );
+
+            return ResponseEntity.ok(response);
+
+        } catch (IllegalArgumentException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Identifiants invalides"
             );
         }
     }
