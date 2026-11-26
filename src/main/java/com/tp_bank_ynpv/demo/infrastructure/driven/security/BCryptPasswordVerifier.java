@@ -1,4 +1,4 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven;
+package com.tp_bank_ynpv.demo.infrastructure.driven.security;
 
 import com.tp_bank_ynpv.demo.domain.port.PasswordVerifier;
 import org.springframework.security.crypto.password.PasswordEncoder;

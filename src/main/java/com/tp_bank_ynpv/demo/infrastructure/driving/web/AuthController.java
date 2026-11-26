@@ -1,6 +1,7 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.web;
 
 import com.tp_bank_ynpv.demo.domain.model.User;
+import com.tp_bank_ynpv.demo.domain.port.TokenGenerator;
 import com.tp_bank_ynpv.demo.domain.usecase.auth.LoginUser;
 import com.tp_bank_ynpv.demo.domain.usecase.auth.RegisterUser;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.web.LoginRequestDTO;
@@ -24,16 +25,19 @@ public class AuthController {
     private final RegisterUser registerUser;
     private final LoginUser loginUser;
     private final PasswordEncoder passwordEncoder;
+    private final TokenGenerator tokenGenerator;
 
 
     public AuthController(
             RegisterUser registerUser,
             LoginUser loginUser,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            TokenGenerator tokenGenerator
     ) {
         this.registerUser = registerUser;
         this.loginUser = loginUser;
         this.passwordEncoder = passwordEncoder;
+        this.tokenGenerator = tokenGenerator;
     }
 
     @PostMapping("/register")
@@ -81,10 +85,18 @@ public class AuthController {
                     request.password()
             );
 
+            String token = tokenGenerator.generateToken(
+                    user.id(),
+                    user.email(),
+                    user.clientId()
+            );
+
             LoginResponseDTO response = new LoginResponseDTO(
                     user.id(),
                     user.clientId(),
-                    user.email()
+                    user.email(),
+                    token,
+                    "Bearer"
             );
 
             return ResponseEntity.ok(response);

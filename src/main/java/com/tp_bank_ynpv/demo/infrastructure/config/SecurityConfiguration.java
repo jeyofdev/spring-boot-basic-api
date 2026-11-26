@@ -1,5 +1,7 @@
 package com.tp_bank_ynpv.demo.infrastructure.config;
 
+import com.tp_bank_ynpv.demo.infrastructure.driven.security.JwtAuthenticationFilter;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -8,16 +10,19 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
-public class SecurityConfig {
+public class SecurityConfiguration {
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            JwtAuthenticationFilter jwtAuthenticationFilter
+    ) throws Exception {
 
         return http
-                // API REST : pas de protection CSRF par session
+                // pas de protection CSRF par session
                 .csrf(AbstractHttpConfigurer::disable)
 
                 // Pas de session HTTP
@@ -29,8 +34,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/swagger-ui/**",
-                                "/swagger-ui.html",
-                                "/v3/api-docs/**"
+                                "/swagger-ui.html"
                         ).permitAll()
 
                         .requestMatchers(
@@ -39,13 +43,28 @@ public class SecurityConfig {
                                 "/auth/login"
                         ).permitAll()
 
-                        // Toutes les autres routes nécessiteront une authentification
+                        // Toutes les autres routes nécessitent un JWT valide
                         .anyRequest().authenticated()
                 )
 
-                // Désactivation de l'authentification automatique
+                // Désactivation des authentifications automatiques
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
+
+                // Ajout du filtre JWT avant le filtre d'authentification classique
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                )
+
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint((request, response, authException) -> {
+                            response.sendError(
+                                    HttpServletResponse.SC_UNAUTHORIZED,
+                                    "Unauthorized"
+                            );
+                        })
+                )
 
                 .build();
     }
