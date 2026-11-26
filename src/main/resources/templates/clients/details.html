@@ -1,94 +1,170 @@
 
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/head :: head('client')}"></head>
 
 <body class="min-h-screen bg-slate-50 text-slate-800">
+
 <div class="flex min-h-screen">
+
   <!-- Sidebar -->
   <aside th:replace="~{fragments/sidebar :: sidebar('client')}"></aside>
 
   <!-- Main -->
   <main class="min-w-0 flex-1">
+
     <!-- Header -->
     <div th:replace="~{fragments/header :: header}"></div>
 
     <div class="mx-auto max-w-7xl space-y-8 p-6 md:p-10">
+
       <!-- Breadcrumb -->
-      <a href="/clients" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600">
-        ← Retour à la liste des clients
+      <a href="/clients"
+         class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600">
+        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+        Retour à la liste des clients
       </a>
 
       <!-- Title -->
       <section class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-slate-900">Fiche client</h2>
-          <p class="mt-1 text-sm text-slate-500">Consultez les informations personnelles de votre client.</p>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+            Fiche client
+          </h2>
+          <p class="mt-1 text-sm text-slate-500">
+            Consultez les informations personnelles de votre client.
+          </p>
         </div>
-        <span class="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">● Client enregistré</span>
+
+        <span class="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">
+                    <i data-lucide="check-circle" class="mr-1 inline h-4 w-4"></i>
+                    Client enregistré
+                </span>
       </section>
 
       <!-- Profile -->
       <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
         <!-- Profile header -->
         <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-8 text-white">
+
           <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div id="clientInitial" class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 text-3xl font-bold">?</div>
+
+            <div id="clientInitial"
+                 class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 text-3xl font-bold">
+              ?
+            </div>
+
             <div>
               <p class="text-sm text-blue-100">Client TP Bank</p>
-              <h3 id="clientName" class="mt-1 text-2xl font-bold">Chargement...</h3>
+
+              <h3 id="clientName" class="mt-1 text-2xl font-bold">
+                Chargement...
+              </h3>
+
               <p class="mt-2 text-sm text-blue-100">
                 Référence client :
                 <span id="clientReference" class="font-mono font-semibold">-</span>
               </p>
             </div>
+
           </div>
         </div>
 
         <!-- Personal information -->
         <div class="p-6 md:p-8">
+
           <div class="mb-7">
-            <h3 class="text-lg font-bold text-slate-900">Informations personnelles</h3>
-            <p class="mt-1 text-sm text-slate-500">Informations générales du client.</p>
+            <h3 class="text-lg font-bold text-slate-900">
+              Informations personnelles
+            </h3>
+            <p class="mt-1 text-sm text-slate-500">
+              Informations générales du client.
+            </p>
           </div>
 
           <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
             <!-- ID -->
             <div class="rounded-xl border border-slate-200 p-5">
-              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-600">#</div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Identifiant</p>
-              <p id="clientMaskedId" class="mt-2 font-mono text-lg font-semibold text-slate-900">Chargement...</p>
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <i data-lucide="fingerprint" class="h-5 w-5"></i>
+              </div>
+
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Identifiant
+              </p>
+
+              <p id="clientMaskedId"
+                 class="mt-2 break-all font-mono text-lg font-semibold text-slate-900">
+                Chargement...
+              </p>
             </div>
 
             <!-- First name -->
             <div class="rounded-xl border border-slate-200 p-5">
-              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-lg text-violet-600">♙</div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Prénom</p>
-              <p id="clientFirstName" class="mt-2 text-lg font-semibold text-slate-900">Chargement...</p>
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                <i data-lucide="user" class="h-5 w-5"></i>
+              </div>
+
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Prénom
+              </p>
+
+              <p id="clientFirstName"
+                 class="mt-2 text-lg font-semibold text-slate-900">
+                Chargement...
+              </p>
             </div>
 
             <!-- Last name -->
             <div class="rounded-xl border border-slate-200 p-5">
-              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-lg text-amber-600">♙</div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nom</p>
-              <p id="clientLastName" class="mt-2 text-lg font-semibold text-slate-900">Chargement...</p>
+              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                <i data-lucide="user-round" class="h-5 w-5"></i>
+              </div>
+
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Nom
+              </p>
+
+              <p id="clientLastName"
+                 class="mt-2 text-lg font-semibold text-slate-900">
+                Chargement...
+              </p>
             </div>
+
           </div>
         </div>
       </section>
 
       <!-- Accounts -->
-      <section id="accounts" class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <!-- Accounts header -->
+      <section id="accounts"
+               class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
         <div class="flex flex-col justify-between gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-center">
+
           <div>
-            <h3 class="text-lg font-bold text-slate-900">Comptes bancaires</h3>
-            <p class="mt-1 text-sm text-slate-500">Comptes associés à ce client.</p>
+            <h3 class="text-lg font-bold text-slate-900">
+              Comptes bancaires
+            </h3>
+            <p class="mt-1 text-sm text-slate-500">
+              Comptes associés à ce client.
+            </p>
           </div>
-          <span id="accountsCount" class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">0 compte(s)</span>
+
+          <span id="accountsCount"
+                class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                        0 compte(s)
+                    </span>
+
         </div>
 
         <!-- Accounts table -->
         <div class="overflow-x-auto">
+
           <table class="w-full text-left text-sm">
+
             <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
             <tr>
               <th class="px-6 py-4 font-semibold">Identifiant</th>
@@ -97,22 +173,250 @@
               <th class="px-6 py-4 font-semibold">Solde</th>
             </tr>
             </thead>
+
             <tbody id="accountsTableBody" class="divide-y divide-slate-100">
             <tr>
-              <td colspan="4" class="px-6 py-14 text-center text-slate-400">Chargement des comptes...</td>
+              <td colspan="4" class="px-6 py-14 text-center text-slate-400">
+                Chargement des comptes...
+              </td>
             </tr>
             </tbody>
+
           </table>
+
         </div>
       </section>
 
       <!-- Footer -->
-      <footer class="border-t border-slate-200 pt-6 text-center text-xs text-slate-400">TP Bank · Application de gestion bancaire</footer>
+      <footer class="border-t border-slate-200 pt-6 text-center text-xs text-slate-400">
+        TP Bank · Application de gestion bancaire
+      </footer>
+
     </div>
   </main>
 </div>
 
 <!-- Scripts -->
 <th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
-<script th:src="@{/js/clients/details.js}" defer></script>
+
+<script th:inline="javascript">
+  /*
+   * Vérification de l'authentification JWT.
+   */
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    window.location.replace("/auth/login");
+  }
+
+  /*
+   * Requête API avec authentification JWT.
+   */
+  async function apiFetch(url) {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      }
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.replace("/auth/login");
+      throw new Error("Session expirée.");
+    }
+
+    if (!response.ok) {
+      throw new Error(`Erreur API : ${response.status}`);
+    }
+
+    return response.json();
+  }
+
+  /*
+   * Récupération d'un client depuis l'API.
+   */
+  async function fetchClient(clientId) {
+    return apiFetch(`/api/clients/${encodeURIComponent(clientId)}`);
+  }
+
+  /*
+   * Récupération des comptes associés au client.
+   */
+  async function fetchAccounts(clientId) {
+    return apiFetch(`/api/clients/${encodeURIComponent(clientId)}/accounts`);
+  }
+
+  /*
+   * Affichage des informations du client.
+   */
+  function renderClient(client) {
+    const { id, firstName, lastName } = client;
+
+    document.querySelector("#clientInitial").textContent =
+            firstName.charAt(0).toUpperCase();
+
+    document.querySelector("#clientName").textContent =
+            `${firstName} ${lastName}`;
+
+    document.querySelector("#clientReference").textContent = id;
+
+    document.querySelector("#clientMaskedId").textContent =
+            "*".repeat(10) + id.slice(-4);
+
+    document.querySelector("#clientFirstName").textContent = firstName;
+
+    document.querySelector("#clientLastName").textContent = lastName;
+  }
+
+  /*
+   * Affichage du message d'erreur dans le tableau.
+   */
+  function renderAccountsError(message) {
+    const tbody = document.querySelector("#accountsTableBody");
+
+    tbody.replaceChildren();
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 4;
+    cell.className = "px-6 py-14 text-center text-red-500";
+    cell.textContent = message;
+
+    row.appendChild(cell);
+    tbody.appendChild(row);
+  }
+
+  /*
+   * Affichage de l'état vide.
+   */
+  function renderEmptyAccounts() {
+    renderAccountsError("Aucun compte pour le moment.");
+
+    document.querySelector("#accountsTableBody td").className =
+            "px-6 py-14 text-center text-slate-400";
+  }
+
+  /*
+   * Création d'une cellule sécurisée.
+   */
+  function createCell(value, className = "") {
+    const cell = document.createElement("td");
+
+    cell.className = className;
+    cell.textContent = value ?? "-";
+
+    return cell;
+  }
+
+  /*
+   * Affichage des comptes bancaires.
+   */
+  function renderAccounts(accounts) {
+    const tbody = document.querySelector("#accountsTableBody");
+
+    document.querySelector("#accountsCount").textContent =
+            `${accounts.length} compte(s)`;
+
+    tbody.replaceChildren();
+
+    if (accounts.length === 0) {
+      renderEmptyAccounts();
+      return;
+    }
+
+    accounts.forEach(account => {
+      const row = document.createElement("tr");
+
+      row.className = "transition hover:bg-slate-50";
+
+      const balance = Number(account.balance);
+
+      row.append(
+              createCell(
+                      account.id,
+                      "whitespace-nowrap px-6 py-4 font-mono text-xs text-slate-500"
+              ),
+
+              createCell(
+                      account.name,
+                      "whitespace-nowrap px-6 py-4 font-medium text-slate-900"
+              ),
+
+              createCell(
+                      account.type,
+                      "whitespace-nowrap px-6 py-4 text-slate-600"
+              ),
+
+              createCell(
+                      Number.isFinite(balance)
+                              ? `${balance.toFixed(2)} €`
+                              : "-",
+                      "whitespace-nowrap px-6 py-4 font-semibold text-slate-900"
+              )
+      );
+
+      tbody.appendChild(row);
+    });
+  }
+
+  /*
+   * Initialisation de la page.
+   */
+  async function initClientDetails() {
+    const clientId = window.location.pathname
+            .split("/")
+            .filter(Boolean)
+            .pop();
+
+    if (!clientId || clientId === "details") {
+      window.location.replace("/clients");
+      return;
+    }
+
+    try {
+      const [client, accounts] = await Promise.all([
+        fetchClient(clientId),
+        fetchAccounts(clientId)
+      ]);
+
+      renderClient(client);
+      renderAccounts(accounts);
+
+    } catch (error) {
+      console.error("Erreur :", error);
+
+      if (error.message === "Session expirée.") {
+        return;
+      }
+
+      renderAccountsError(
+              "Impossible de charger les données."
+      );
+
+      document.querySelector("#clientName").textContent =
+              "Client introuvable";
+
+      document.querySelector("#clientInitial").textContent = "?";
+      document.querySelector("#clientReference").textContent = "-";
+      document.querySelector("#clientMaskedId").textContent = "-";
+      document.querySelector("#clientFirstName").textContent = "-";
+      document.querySelector("#clientLastName").textContent = "-";
+    }
+  }
+
+  /*
+   * Démarrage après chargement du DOM.
+   */
+  document.addEventListener("DOMContentLoaded", () => {
+    if (token) {
+      initClientDetails();
+    }
+  });
+</script>
+
 </body>
+</html>

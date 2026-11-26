@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Créer un compte')}"></head>
+
+<body class="min-h-screen bg-slate-100">
+
+<div
+        x-data="registerForm()"
+        class="flex min-h-screen items-center justify-center p-4 lg:p-8"
+>
+
+  <div class="grid w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl lg:min-h-[760px] lg:grid-cols-2">
+
+    <!-- Panneau gauche -->
+    <section class="relative hidden flex-col justify-between overflow-hidden bg-slate-950 p-12 text-white lg:flex">
+
+      <!-- Décoration -->
+      <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+
+      <!-- Logo -->
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600">
+          <i data-lucide="landmark" class="h-7 w-7"></i>
+        </div>
+
+        <div>
+          <p class="text-xl font-bold tracking-wide">TP BANK</p>
+          <p class="text-xs text-slate-400">Votre banque au quotidien</p>
+        </div>
+      </div>
+
+      <!-- Présentation -->
+      <div class="relative z-10 max-w-md">
+
+                <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-2 text-sm text-blue-300">
+                    <i data-lucide="sparkles" class="h-4 w-4"></i>
+                    Bienvenue chez TP Bank
+                </span>
+
+        <h1 class="text-4xl font-bold leading-tight xl:text-5xl">
+          Votre avenir financier
+          <span class="text-blue-400">commence ici.</span>
+        </h1>
+
+        <p class="mt-6 text-lg leading-relaxed text-slate-400">
+          Créez votre espace client et profitez d'une expérience
+          bancaire simple, intuitive et sécurisée.
+        </p>
+
+        <!-- Avantages -->
+        <div class="mt-12 space-y-6">
+
+          <div class="flex items-center gap-4">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
+              <i data-lucide="shield-check" class="h-5 w-5 text-blue-400"></i>
+            </div>
+            <div>
+              <p class="font-semibold">Données protégées</p>
+              <p class="text-sm text-slate-400">Vos informations restent confidentielles.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
+              <i data-lucide="zap" class="h-5 w-5 text-blue-400"></i>
+            </div>
+            <div>
+              <p class="font-semibold">Inscription simplifiée</p>
+              <p class="text-sm text-slate-400">Créez votre compte en quelques étapes.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
+              <i data-lucide="wallet" class="h-5 w-5 text-blue-400"></i>
+            </div>
+            <div>
+              <p class="font-semibold">Gestion centralisée</p>
+              <p class="text-sm text-slate-400">Retrouvez vos informations au même endroit.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="relative z-10 text-sm text-slate-500">
+        © 2026 TP Bank. Tous droits réservés.
+      </div>
+
+    </section>
+
+    <!-- Panneau droit -->
+    <main class="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-14">
+
+      <!-- Logo mobile -->
+      <div class="mb-8 flex items-center gap-3 lg:hidden">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white">
+          <i data-lucide="landmark" class="h-6 w-6"></i>
+        </div>
+        <span class="text-xl font-bold text-slate-900">TP BANK</span>
+      </div>
+
+      <div class="mx-auto w-full max-w-md">
+
+        <!-- En-tête -->
+        <div class="mb-8">
+          <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-600">
+            Nouvel espace client
+          </p>
+
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+            Créer un compte
+          </h2>
+
+          <p class="mt-3 text-slate-500">
+            Renseignez vos informations pour rejoindre TP Bank.
+          </p>
+        </div>
+
+        <!-- Formulaire -->
+        <form @submit.prevent="submitRegister()" class="space-y-5">
+
+          <!-- Prénom / Nom -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+            <div>
+              <label for="firstName" class="mb-2 block text-sm font-semibold text-slate-700">
+                Prénom
+              </label>
+
+              <div class="relative">
+                <i data-lucide="user" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
+
+                <input
+                        id="firstName"
+                        type="text"
+                        x-model.trim="firstName"
+                        autocomplete="given-name"
+                        placeholder="Jean"
+                        required
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                >
+              </div>
+            </div>
+
+            <div>
+              <label for="lastName" class="mb-2 block text-sm font-semibold text-slate-700">
+                Nom
+              </label>
+
+              <div class="relative">
+                <i data-lucide="user" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
+
+                <input
+                        id="lastName"
+                        type="text"
+                        x-model.trim="lastName"
+                        autocomplete="family-name"
+                        placeholder="Dupont"
+                        required
+                        class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                >
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">
+              Adresse email
+            </label>
+
+            <div class="relative">
+              <i data-lucide="mail" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
+
+              <input
+                      id="email"
+                      type="email"
+                      x-model.trim="email"
+                      autocomplete="email"
+                      placeholder="nom@exemple.fr"
+                      required
+                      class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              >
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div>
+            <label for="password" class="mb-2 block text-sm font-semibold text-slate-700">
+              Mot de passe
+            </label>
+
+            <div class="relative">
+              <i data-lucide="lock" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
+
+              <input
+                      id="password"
+                      :type="showPassword ? 'text' : 'password'"
+                      x-model="password"
+                      autocomplete="new-password"
+                      placeholder="Minimum 8 caractères"
+                      minlength="8"
+                      required
+                      class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-12 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              >
+
+              <button
+                      type="button"
+                      @click="showPassword = !showPassword"
+                      class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                      :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+              >
+                <i x-show="!showPassword" data-lucide="eye" class="h-5 w-5"></i>
+                <i x-show="showPassword" data-lucide="eye-off" class="h-5 w-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirmation -->
+          <div>
+            <label for="confirmPassword" class="mb-2 block text-sm font-semibold text-slate-700">
+              Confirmer le mot de passe
+            </label>
+
+            <div class="relative">
+              <i data-lucide="lock-keyhole" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
+
+              <input
+                      id="confirmPassword"
+                      :type="showPassword ? 'text' : 'password'"
+                      x-model="confirmPassword"
+                      autocomplete="new-password"
+                      placeholder="Confirmez votre mot de passe"
+                      required
+                      class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              >
+            </div>
+          </div>
+
+          <!-- Erreur -->
+          <div
+                  x-show="errorMessage"
+                  x-cloak
+                  x-transition
+                  class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          >
+            <i data-lucide="alert-circle" class="mt-0.5 h-5 w-5 shrink-0"></i>
+            <p x-text="errorMessage"></p>
+          </div>
+
+          <!-- Succès -->
+          <div
+                  x-show="successMessage"
+                  x-cloak
+                  x-transition
+                  class="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700"
+          >
+            <i data-lucide="check-circle" class="mt-0.5 h-5 w-5 shrink-0"></i>
+            <p x-text="successMessage"></p>
+          </div>
+
+          <!-- Bouton -->
+          <button
+                  type="submit"
+                  :disabled="loading"
+                  class="flex w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+          >
+                        <span x-show="!loading" class="flex items-center gap-2">
+                            Créer mon compte
+                            <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                        </span>
+
+            <span x-show="loading" class="flex items-center gap-2">
+                            <i data-lucide="loader-circle" class="h-5 w-5 animate-spin"></i>
+                            Création en cours...
+                        </span>
+          </button>
+
+        </form>
+
+        <!-- Lien connexion -->
+        <div class="mt-8 text-center text-sm text-slate-500">
+          Vous avez déjà un compte ?
+
+          <a
+                  th:href="@{/auth/login}"
+                  href="/auth/login"
+                  class="font-semibold text-blue-600 transition hover:text-blue-700"
+          >
+            Se connecter
+          </a>
+        </div>
+
+        <!-- Sécurité -->
+        <div class="mt-8 flex items-center justify-center gap-2 text-sm text-slate-400">
+          <i data-lucide="shield-check" class="h-4 w-4"></i>
+          <span>Vos informations sont protégées</span>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</div>
+
+<!-- Alpine.js -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<!-- Register JavaScript -->
+<script>
+  function registerForm() {
+    return {
+      firstName: '',
+      lastName: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+      loading: false,
+      showPassword: false,
+      errorMessage: '',
+      successMessage: '',
+
+      async submitRegister() {
+        this.errorMessage = '';
+        this.successMessage = '';
+
+        if (this.password !== this.confirmPassword) {
+          this.errorMessage = 'Les mots de passe ne correspondent pas.';
+          return;
+        }
+
+        if (this.password.length < 8) {
+          this.errorMessage = 'Le mot de passe doit contenir au moins 8 caractères.';
+          return;
+        }
+
+        this.loading = true;
+
+        try {
+          const response = await fetch('/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              firstName: this.firstName,
+              lastName: this.lastName,
+              email: this.email,
+              password: this.password
+            })
+          });
+
+          const responseText = await response.text();
+
+          let data = {};
+
+          try {
+            data = responseText ? JSON.parse(responseText) : {};
+          } catch {
+            throw new Error(
+                    'Le serveur a renvoyé une réponse non JSON.'
+            );
+          }
+
+          if (!response.ok) {
+            throw new Error(
+                    data.message || 'Impossible de créer le compte.'
+            );
+          }
+
+          this.successMessage =
+                  data.message || 'Votre compte a été créé avec succès.';
+
+          this.password = '';
+          this.confirmPassword = '';
+
+          setTimeout(() => {
+            window.location.assign('/auth/login');
+          }, 1500);
+
+        } catch (error) {
+          console.error('Erreur inscription :', error);
+          this.errorMessage = error.message;
+        } finally {
+          this.loading = false;
+        }
+      }
+    };
+  }
+</script>
+
+<!-- Lucide -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  });
+</script>
+
+</body>
+</html>

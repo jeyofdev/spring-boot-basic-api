@@ -47,8 +47,7 @@ public class PageController {
     }
 
     @GetMapping("/clients")
-    public String clientList(Model model) {
-        model.addAttribute("clients", listClients.run());
+    public String clientList() {
         return "clients/index";
     }
 
@@ -107,5 +106,15 @@ public class PageController {
     public String accountList(Model model) {
         model.addAttribute("accounts", listAccounts.run());
         return "accounts/index";
+    }
+
+    @GetMapping("/auth/login")
+    public String login() {
+        return "auth/login";
+    }
+
+    @GetMapping("/auth/register")
+    public String register() {
+        return "auth/register";
     }
 }
