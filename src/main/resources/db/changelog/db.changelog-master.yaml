@@ -26,3 +26,5 @@ databaseChangeLog:
                     nullable: false
   - include:
       file: db/changelog/changes/002-create-accounts.yaml
+  - include:
+      file: db/changelog/changes/003-create-users.yaml
