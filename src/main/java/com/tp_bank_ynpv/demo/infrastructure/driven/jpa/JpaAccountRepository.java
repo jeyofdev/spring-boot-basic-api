@@ -47,8 +47,18 @@ public class JpaAccountRepository implements AccountRepository {
         return false;
     }
 
-    private AccountEntity toEntity(Account account) {
+    @Override
+    public boolean deleteByIdAndClientId(String accountId, String clientId) {
+        return repository.findById(accountId)
+                .filter(account -> account.getClientId().equals(clientId))
+                .map(account -> {
+                    repository.delete(account);
+                    return true;
+                })
+                .orElse(false);
+    }
 
+    private AccountEntity toEntity(Account account) {
         return new AccountEntity(
                 account.id(),
                 account.clientId(),
@@ -59,7 +69,6 @@ public class JpaAccountRepository implements AccountRepository {
     }
 
     private Account toDomain(AccountEntity entity) {
-
         return new Account(
                 entity.getId(),
                 entity.getClientId(),

@@ -6,57 +6,74 @@ function clientsPage() {
         loading: true,
         error: '',
         user: null,
+        apiConnected: false,
 
         get totalClients() {
             return this.clients.length;
         },
 
         get filteredClients() {
-            const query = this.search.toLowerCase().trim();
+            const term = this.search.toLowerCase().trim();
 
-            if (!query) {
+            if (!term) {
                 return this.clients;
             }
 
-            return this.clients.filter(client =>
-                [
-                    client.id,
-                    client.firstName,
-                    client.lastName,
-                    client.email
-                ]
-                    .filter(Boolean)
-                    .some(value =>
-                        String(value).toLowerCase().includes(query)
-                    )
-            );
+            return this.clients.filter(client => {
+                return (
+                    String(client.id ?? '').toLowerCase().includes(term) ||
+                    String(client.firstName ?? '').toLowerCase().includes(term) ||
+                    String(client.lastName ?? '').toLowerCase().includes(term)
+                );
+            });
+        },
+
+        async init() {
+            const token = this.checkAuthentication();
+
+            if (!token) {
+                this.loading = false;
+                return;
+            }
+
+            await this.loadClients();
+
+            this.$nextTick(() => {
+                lucide.createIcons();
+            });
         },
 
         checkAuthentication() {
             const token = localStorage.getItem('token');
-            const user = localStorage.getItem('user');
 
             if (!token) {
-                window.location.replace('/auth/login');
-                return false;
+                window.location.href = '/auth/login';
+                return null;
             }
 
             try {
-                this.user = user ? JSON.parse(user) : null;
-            } catch {
-                this.logout();
-                return false;
+                this.user = JSON.parse(
+                    localStorage.getItem('user') || 'null'
+                );
+            } catch (error) {
+                console.error('Erreur utilisateur localStorage :', error);
+                this.user = null;
             }
 
-            return true;
+            return token;
         },
 
         async loadClients() {
-            if (!this.checkAuthentication()) {
+            const token = this.checkAuthentication();
+
+            if (!token) {
+                this.loading = false;
                 return;
             }
 
-            const token = localStorage.getItem('token');
+            this.loading = true;
+            this.error = '';
+            this.apiConnected = false;
 
             try {
                 const response = await fetch('/api/clients', {
@@ -67,41 +84,54 @@ function clientsPage() {
                     }
                 });
 
-                if (response.status === 401 || response.status === 403) {
+                if (response.status === 401) {
                     this.logout();
                     return;
                 }
 
-                if (!response.ok) {
+                if (response.status === 403) {
                     throw new Error(
-                        'Impossible de récupérer les clients.'
+                        'Accès refusé. Vous ne disposez pas des autorisations nécessaires.'
                     );
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Erreur serveur : HTTP ${response.status}`);
                 }
 
                 const data = await response.json();
 
                 if (!Array.isArray(data)) {
                     throw new Error(
-                        'Le serveur a retourné un format de données invalide.'
+                        'La réponse de l’API ne contient pas une liste de clients.'
                     );
                 }
 
                 this.clients = data;
+                this.apiConnected = true;
 
             } catch (error) {
-                console.error('Erreur chargement clients :', error);
-                this.error = error.message;
+                console.error('Erreur API clients :', error);
+                this.error = error.message ||
+                    'Une erreur est survenue lors du chargement des clients.';
 
             } finally {
                 this.loading = false;
+
+                this.$nextTick(() => {
+                    lucide.createIcons();
+                });
             }
         },
 
         logout() {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-
-            window.location.replace('/auth/login');
+            window.location.href = '/auth/login';
         }
     };
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+});

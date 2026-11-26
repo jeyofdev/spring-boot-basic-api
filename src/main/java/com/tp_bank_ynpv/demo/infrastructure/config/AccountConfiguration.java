@@ -3,6 +3,7 @@ package com.tp_bank_ynpv.demo.infrastructure.config;
 import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 import com.tp_bank_ynpv.demo.domain.usecase.account.AccountExistByClient;
+import com.tp_bank_ynpv.demo.domain.usecase.account.DeleteAccountByClient;
 import com.tp_bank_ynpv.demo.domain.usecase.account.ListAccounts;
 import com.tp_bank_ynpv.demo.domain.usecase.account.SaveAccount;
 import com.tp_bank_ynpv.demo.domain.usecase.client.UpdateClient;
@@ -31,13 +32,19 @@ public class AccountConfiguration {
         return new ListAccounts(accountRepository);
     }
 
-
-
     @Bean
     public AccountExistByClient accountsExistByClient(
             AccountRepository accountRepository,
             ClientRepository clientRepository
     ) {
         return new AccountExistByClient(accountRepository, clientRepository);
+    }
+
+    @Bean
+    public DeleteAccountByClient deleteAccountByClient(
+            AccountRepository accountRepository,
+            ClientRepository clientRepository
+    ) {
+        return new DeleteAccountByClient(accountRepository, clientRepository);
     }
 }

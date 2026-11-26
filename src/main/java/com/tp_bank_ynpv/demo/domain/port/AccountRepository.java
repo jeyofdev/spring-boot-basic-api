@@ -13,4 +13,6 @@ public interface AccountRepository {
     List<Account> findAllByClientId(String clientId);
 
     boolean existsByClientId(String clientId);
+
+    boolean deleteByIdAndClientId(String accountId, String clientId);
 }

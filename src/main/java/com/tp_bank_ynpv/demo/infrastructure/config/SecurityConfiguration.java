@@ -50,6 +50,8 @@ public class SecurityConfiguration {
                                 "/auth/login"
                         ).permitAll()
 
+                        .requestMatchers("/js/**", "/css/**").permitAll()
+
                         // Swagger
                         .requestMatchers(
                                 "/swagger-ui/**",

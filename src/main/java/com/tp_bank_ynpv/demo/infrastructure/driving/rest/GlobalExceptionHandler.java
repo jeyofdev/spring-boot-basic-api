@@ -1,6 +1,7 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
 import com.tp_bank_ynpv.demo.domain.exception.AccountAlreadyExistsException;
+import com.tp_bank_ynpv.demo.domain.exception.AccountNotFoundException;
 import com.tp_bank_ynpv.demo.domain.exception.ClientAlreadyExistsException;
 import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.ValidationErrorDTO;
@@ -119,5 +120,12 @@ public class GlobalExceptionHandler {
                 HttpStatus.METHOD_NOT_ALLOWED,
                 "Méthode HTTP non autorisée pour cette URL"
         );
+    }
+
+    @ExceptionHandler(AccountNotFoundException.class)
+    public ResponseEntity<ValidationErrorDTO> handleAccountNotFound(
+            AccountNotFoundException ex
+    ) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 }

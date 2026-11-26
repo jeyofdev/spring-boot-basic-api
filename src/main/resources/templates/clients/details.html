@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 
@@ -9,13 +8,13 @@
 <div class="flex min-h-screen">
 
   <!-- Sidebar -->
-  <aside th:replace="~{fragments/sidebar :: sidebar('client')}"></aside>
+  <aside th:replace="~{fragments/aside :: aside('client')}"></aside>
 
   <!-- Main -->
   <main class="min-w-0 flex-1">
 
     <!-- Header -->
-    <div th:replace="~{fragments/header :: header}"></div>
+    <header th:replace="~{fragments/header :: header('client')}"></header>
 
     <div class="mx-auto max-w-7xl space-y-8 p-6 md:p-10">
 
@@ -38,10 +37,16 @@
           </p>
         </div>
 
-        <span class="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">
-                    <i data-lucide="check-circle" class="mr-1 inline h-4 w-4"></i>
-                    Client enregistré
-                </span>
+        <div class="flex flex-wrap items-center gap-3">
+
+                    <span class="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">
+                        <i data-lucide="check-circle" class="mr-1 inline h-4 w-4"></i>
+                        Client enregistré
+                    </span>
+
+
+
+        </div>
 
       </section>
 
@@ -76,6 +81,8 @@
 
         <!-- Personal information -->
         <div class="p-6 md:p-8">
+        <div class="flex justify-between items-center">
+
 
           <div class="mb-7">
             <h3 class="text-lg font-bold text-slate-900">
@@ -85,6 +92,16 @@
               Informations générales du client.
             </p>
           </div>
+
+          <a id="editClientLink"
+             href="#"
+             class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
+
+            <i data-lucide="pencil" class="h-4 w-4"></i>
+            Modifier le client
+
+          </a>
+        </div>
 
           <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
@@ -150,6 +167,7 @@
       <section id="accounts"
                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
 
+        <!-- Section header -->
         <div class="flex flex-col justify-between gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-center">
 
           <div>
@@ -166,8 +184,10 @@
             <a id="addAccountLink"
                href="#"
                class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+
               <i data-lucide="plus" class="h-4 w-4"></i>
               Ajouter un compte
+
             </a>
 
             <span id="accountsCount"
@@ -189,12 +209,13 @@
               <th class="px-6 py-4 font-semibold">Nom</th>
               <th class="px-6 py-4 font-semibold">Type</th>
               <th class="px-6 py-4 font-semibold">Solde</th>
+              <th class="px-6 py-4 text-right font-semibold">Actions</th>
             </tr>
             </thead>
 
             <tbody id="accountsTableBody" class="divide-y divide-slate-100">
             <tr>
-              <td colspan="4" class="px-6 py-14 text-center text-slate-400">
+              <td colspan="5" class="px-6 py-14 text-center text-slate-400">
                 Chargement des comptes...
               </td>
             </tr>
@@ -214,12 +235,89 @@
   </main>
 </div>
 
+<!-- Modal de confirmation de suppression -->
+<div id="deleteAccountModal"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
+
+  <div id="deleteAccountModalContent"
+       class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+
+    <!-- Modal content -->
+    <div class="p-6">
+
+      <div class="flex items-start gap-4">
+
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+          <i data-lucide="trash-2" class="h-6 w-6"></i>
+        </div>
+
+        <div class="min-w-0">
+          <h3 class="text-lg font-bold text-slate-900">
+            Supprimer ce compte ?
+          </h3>
+
+          <p class="mt-2 text-sm leading-6 text-slate-500">
+            Vous êtes sur le point de supprimer définitivement ce compte bancaire.
+            Cette action est irréversible.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Account reference -->
+      <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Compte concerné
+        </p>
+
+        <p id="deleteAccountName"
+           class="mt-2 font-semibold text-slate-900">
+          -
+        </p>
+
+        <p id="deleteAccountId"
+           class="mt-1 break-all font-mono text-xs text-slate-500">
+          -
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Modal footer -->
+    <div class="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end">
+
+      <button id="cancelDeleteAccount"
+              type="button"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+        Annuler
+      </button>
+
+      <button id="confirmDeleteAccount"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50">
+
+        <i data-lucide="trash-2" class="h-4 w-4"></i>
+        <span>Confirmer la suppression</span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
 <!-- Scripts -->
 <th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
 
 <script>
 
-  /* Authentification */
+  /* =====================================================
+     AUTHENTIFICATION
+  ===================================================== */
+
   const token = localStorage.getItem("token");
 
   if (!token) {
@@ -230,7 +328,113 @@
   const pathSegments = window.location.pathname.split("/").filter(Boolean);
   const clientId = pathSegments[1];
 
-  /* Requête API */
+
+  /* =====================================================
+     MODAL DE SUPPRESSION
+  ===================================================== */
+
+  let selectedAccountId = null;
+  let isDeleting = false;
+
+  const deleteModal = document.querySelector("#deleteAccountModal");
+  const deleteAccountName = document.querySelector("#deleteAccountName");
+  const deleteAccountId = document.querySelector("#deleteAccountId");
+
+  const cancelDeleteButton = document.querySelector("#cancelDeleteAccount");
+  const confirmDeleteButton = document.querySelector("#confirmDeleteAccount");
+
+
+  /* Ouverture de la modal */
+  function openDeleteModal(account) {
+
+    selectedAccountId = account.id;
+
+    deleteAccountName.textContent = account.name || "Compte bancaire";
+    deleteAccountId.textContent = account.id;
+
+    confirmDeleteButton.disabled = false;
+
+    confirmDeleteButton.innerHTML = `
+        <i data-lucide="trash-2" class="h-4 w-4"></i>
+        <span>Confirmer la suppression</span>
+    `;
+
+    deleteModal.classList.remove("hidden");
+    deleteModal.classList.add("flex");
+
+    document.body.classList.add("overflow-hidden");
+
+    refreshIcons();
+  }
+
+
+  /* Fermeture de la modal */
+  function closeDeleteModal() {
+
+    if (isDeleting) return;
+
+    deleteModal.classList.add("hidden");
+    deleteModal.classList.remove("flex");
+
+    document.body.classList.remove("overflow-hidden");
+
+    selectedAccountId = null;
+
+    confirmDeleteButton.disabled = false;
+
+    confirmDeleteButton.innerHTML = `
+        <i data-lucide="trash-2" class="h-4 w-4"></i>
+        <span>Confirmer la suppression</span>
+    `;
+
+    refreshIcons();
+  }
+
+
+  /* Bouton Annuler */
+  cancelDeleteButton.addEventListener("click", closeDeleteModal);
+
+
+  /* Fermeture au clic extérieur */
+  deleteModal.addEventListener("click", (event) => {
+
+    if (event.target === deleteModal) {
+      closeDeleteModal();
+    }
+
+  });
+
+
+  /* Fermeture avec Échap */
+  document.addEventListener("keydown", (event) => {
+
+    if (
+            event.key === "Escape" &&
+            !deleteModal.classList.contains("hidden")
+    ) {
+      closeDeleteModal();
+    }
+
+  });
+
+
+  /* =====================================================
+     GESTION AUTHENTIFICATION
+  ===================================================== */
+
+  function handleUnauthorized() {
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.location.replace("/auth/login");
+  }
+
+
+  /* =====================================================
+     API
+  ===================================================== */
+
   async function apiFetch(url) {
 
     const response = await fetch(url, {
@@ -242,7 +446,9 @@
     });
 
     if (response.status === 401 || response.status === 403) {
+
       handleUnauthorized();
+
       throw new Error("Session expirée.");
     }
 
@@ -253,24 +459,29 @@
     return response.json();
   }
 
-  /* Gestion de l'expiration de session */
-  function handleUnauthorized() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    window.location.replace("/auth/login");
-  }
 
   /* Récupération du client */
   async function fetchClient(clientId) {
-    return apiFetch(`/api/clients/${encodeURIComponent(clientId)}`);
+
+    return apiFetch(
+            `/api/clients/${encodeURIComponent(clientId)}`
+    );
   }
+
 
   /* Récupération des comptes */
   async function fetchAccounts(clientId) {
-    return apiFetch(`/api/clients/${encodeURIComponent(clientId)}/accounts`);
+
+    return apiFetch(
+            `/api/clients/${encodeURIComponent(clientId)}/accounts`
+    );
   }
 
-  /* Affichage du client */
+
+  /* =====================================================
+     AFFICHAGE CLIENT
+  ===================================================== */
+
   function renderClient(client) {
 
     const { id, firstName, lastName } = client;
@@ -286,12 +497,18 @@
     document.querySelector("#clientMaskedId").textContent =
             "*".repeat(10) + id.slice(-4);
 
-    document.querySelector("#clientFirstName").textContent = firstName;
+    document.querySelector("#clientFirstName").textContent =
+            firstName;
 
-    document.querySelector("#clientLastName").textContent = lastName;
+    document.querySelector("#clientLastName").textContent =
+            lastName;
   }
 
-  /* Message d'erreur */
+
+  /* =====================================================
+     GESTION DES ERREURS ET ÉTATS VIDES
+  ===================================================== */
+
   function renderAccountsError(message) {
 
     const tbody = document.querySelector("#accountsTableBody");
@@ -301,7 +518,7 @@
     const row = document.createElement("tr");
     const cell = document.createElement("td");
 
-    cell.colSpan = 4;
+    cell.colSpan = 5;
     cell.className = "px-6 py-14 text-center text-red-500";
     cell.textContent = message;
 
@@ -309,7 +526,7 @@
     tbody.appendChild(row);
   }
 
-  /* État vide */
+
   function renderEmptyAccounts() {
 
     const tbody = document.querySelector("#accountsTableBody");
@@ -319,7 +536,7 @@
     const row = document.createElement("tr");
     const cell = document.createElement("td");
 
-    cell.colSpan = 4;
+    cell.colSpan = 5;
     cell.className = "px-6 py-14 text-center text-slate-400";
     cell.textContent = "Aucun compte pour le moment.";
 
@@ -327,7 +544,11 @@
     tbody.appendChild(row);
   }
 
-  /* Création d'une cellule */
+
+  /* =====================================================
+     CRÉATION CELLULE
+  ===================================================== */
+
   function createCell(value, className = "") {
 
     const cell = document.createElement("td");
@@ -338,7 +559,23 @@
     return cell;
   }
 
-  /* Affichage des comptes */
+
+  /* =====================================================
+     LUCIDE
+  ===================================================== */
+
+  function refreshIcons() {
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
+
+
+  /* =====================================================
+     AFFICHAGE DES COMPTES
+  ===================================================== */
+
   function renderAccounts(accounts) {
 
     const tbody = document.querySelector("#accountsTableBody");
@@ -349,7 +586,9 @@
     tbody.replaceChildren();
 
     if (accounts.length === 0) {
+
       renderEmptyAccounts();
+
       return;
     }
 
@@ -362,6 +601,7 @@
       const balance = Number(account.balance);
 
       row.append(
+
               createCell(
                       account.id,
                       "whitespace-nowrap px-6 py-4 font-mono text-xs text-slate-500"
@@ -383,19 +623,186 @@
                               : "-",
                       "whitespace-nowrap px-6 py-4 font-semibold text-slate-900"
               )
+
       );
 
+
+      /* Actions */
+      const actionsCell = document.createElement("td");
+
+      actionsCell.className = "px-6 py-4 text-right";
+
+      const deleteButton = document.createElement("button");
+
+      deleteButton.type = "button";
+
+      deleteButton.className =
+              "inline-flex items-center justify-center rounded-lg p-2 text-red-500 transition hover:bg-red-50 hover:text-red-700";
+
+      deleteButton.title = "Supprimer le compte";
+
+      deleteButton.setAttribute(
+              "aria-label",
+              "Supprimer le compte"
+      );
+
+      deleteButton.innerHTML =
+              '<i data-lucide="trash-2" class="h-4 w-4"></i>';
+
+      deleteButton.addEventListener("click", () => {
+        openDeleteModal(account);
+      });
+
+      actionsCell.appendChild(deleteButton);
+
+      row.appendChild(actionsCell);
+
       tbody.appendChild(row);
+
     });
+
+    refreshIcons();
   }
 
-  /* Initialisation */
+
+  /* =====================================================
+     CONFIRMATION ET SUPPRESSION
+  ===================================================== */
+
+  confirmDeleteButton.addEventListener("click", async () => {
+
+    if (!selectedAccountId || isDeleting) return;
+
+    isDeleting = true;
+
+    confirmDeleteButton.disabled = true;
+
+    confirmDeleteButton.innerHTML = `
+        <i data-lucide="loader-circle" class="h-4 w-4 animate-spin"></i>
+        <span>Suppression...</span>
+    `;
+
+    refreshIcons();
+
+    try {
+
+      const response = await fetch(
+              `/api/clients/${encodeURIComponent(clientId)}/accounts/${encodeURIComponent(selectedAccountId)}`,
+              {
+                method: "DELETE",
+                headers: {
+                  "Authorization": `Bearer ${token}`
+                }
+              }
+      );
+
+      if (response.status === 401 || response.status === 403) {
+
+        handleUnauthorized();
+
+        return;
+      }
+
+      if (!response.ok) {
+
+        let message = "Erreur lors de la suppression du compte.";
+
+        try {
+
+          const error = await response.json();
+
+          message = error.message || message;
+
+        } catch {
+          // Réponse sans JSON
+        }
+
+        throw new Error(message);
+      }
+
+      /*
+       * La suppression est terminée.
+       * On ferme la modal avant de recharger les comptes.
+       */
+      deleteModal.classList.add("hidden");
+      deleteModal.classList.remove("flex");
+
+      document.body.classList.remove("overflow-hidden");
+
+      selectedAccountId = null;
+
+      isDeleting = false;
+
+      confirmDeleteButton.disabled = false;
+
+      confirmDeleteButton.innerHTML = `
+            <i data-lucide="trash-2" class="h-4 w-4"></i>
+            <span>Confirmer la suppression</span>
+        `;
+
+      /* Actualisation du tableau */
+      try {
+
+        await loadAccounts();
+
+      } catch (error) {
+
+        console.error("Erreur actualisation des comptes :", error);
+
+        renderAccountsError(
+                "Le compte a été supprimé, mais impossible d'actualiser la liste."
+        );
+      }
+
+    } catch (error) {
+
+      console.error("Erreur suppression :", error);
+
+      isDeleting = false;
+
+      confirmDeleteButton.disabled = false;
+
+      confirmDeleteButton.innerHTML = `
+            <i data-lucide="trash-2" class="h-4 w-4"></i>
+            <span>Réessayer</span>
+        `;
+
+      refreshIcons();
+
+      alert(error.message);
+    }
+
+  });
+
+
+  /* =====================================================
+     RECHARGEMENT DES COMPTES
+  ===================================================== */
+
+  async function loadAccounts() {
+
+    const accounts = await fetchAccounts(clientId);
+
+    renderAccounts(accounts);
+  }
+
+
+  /* =====================================================
+     INITIALISATION
+  ===================================================== */
+
   async function initClientDetails() {
 
     if (!clientId) {
+
       window.location.replace("/clients");
+
       return;
     }
+
+    /* Lien dynamique vers la modification du client */
+    document.querySelector("#editClientLink").href =
+            `/clients/${encodeURIComponent(clientId)}/edit`;
 
     /* Lien dynamique vers la création de compte */
     document.querySelector("#addAccountLink").href =
@@ -404,11 +811,15 @@
     try {
 
       const [client, accounts] = await Promise.all([
+
         fetchClient(clientId),
+
         fetchAccounts(clientId)
+
       ]);
 
       renderClient(client);
+
       renderAccounts(accounts);
 
     } catch (error) {
@@ -419,21 +830,35 @@
         return;
       }
 
-      renderAccountsError("Impossible de charger les données.");
+      renderAccountsError(
+              "Impossible de charger les données."
+      );
 
       document.querySelector("#clientName").textContent =
               "Client introuvable";
 
       document.querySelector("#clientInitial").textContent = "?";
+
       document.querySelector("#clientReference").textContent = "-";
+
       document.querySelector("#clientMaskedId").textContent = "-";
+
       document.querySelector("#clientFirstName").textContent = "-";
+
       document.querySelector("#clientLastName").textContent = "-";
+
     }
+
   }
 
-  /* Démarrage */
+
+  /* =====================================================
+     DÉMARRAGE
+  ===================================================== */
+
   document.addEventListener("DOMContentLoaded", () => {
+
+    refreshIcons();
 
     if (token) {
       initClientDetails();
