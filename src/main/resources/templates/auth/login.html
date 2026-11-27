@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 
@@ -8,9 +7,9 @@
 
 <div
         x-data="loginForm()"
+        x-init="checkAuthentication()"
         class="flex min-h-screen items-center justify-center p-4 lg:p-8"
 >
-
     <div class="grid w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl lg:min-h-[680px] lg:grid-cols-2">
 
         <!-- Panneau gauche -->
@@ -120,7 +119,8 @@
                         </label>
 
                         <div class="relative">
-                            <i data-lucide="mail" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
+                            <i data-lucide="mail"
+                               class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
 
                             <input
                                     id="email"
@@ -143,7 +143,8 @@
                         </div>
 
                         <div class="relative">
-                            <i data-lucide="lock" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
+                            <i data-lucide="lock"
+                               class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
 
                             <input
                                     id="password"
@@ -197,6 +198,19 @@
 
                 </form>
 
+                <!-- Lien connexion -->
+                <div class="mt-8 text-center text-sm text-slate-500">
+                    Vous n'avez pas de compte ?
+
+                    <a
+                            th:href="@{/auth/register}"
+                            href="/auth/register"
+                            class="font-semibold text-blue-600 transition hover:text-blue-700"
+                    >
+                        S'incrire
+                    </a>
+                </div>
+
                 <!-- Sécurité -->
                 <div class="mt-10 flex items-center justify-center gap-2 text-sm text-slate-400">
                     <i data-lucide="shield-check" class="h-4 w-4"></i>
@@ -223,6 +237,35 @@
             loading: false,
             errorMessage: '',
             showPassword: false,
+
+            // Authentication
+            checkAuthentication() {
+                const token = localStorage.getItem('token');
+
+                // Utilisateur non connecté : rester sur la page login
+                if (!token) return;
+
+                const previousUrl = document.referrer;
+                let redirectUrl = '/clients';
+
+                // Vérifier que la page précédente appartient au même domaine
+                if (previousUrl) {
+                    try {
+                        const url = new URL(previousUrl);
+
+                        if (
+                            url.origin === window.location.origin &&
+                            url.pathname !== window.location.pathname
+                        ) {
+                            redirectUrl = url.href;
+                        }
+                    } catch (error) {
+                        console.error('URL précédente invalide :', error);
+                    }
+                }
+
+                window.location.replace(redirectUrl);
+            },
 
             async submitLogin() {
                 this.loading = true;

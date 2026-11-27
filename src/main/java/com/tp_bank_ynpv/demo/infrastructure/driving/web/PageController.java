@@ -122,4 +122,6 @@ public class PageController {
     public String addAccount(@PathVariable String id) {
         return "accounts/add";
     }
+
+    
 }

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Erreur serveur')}"></head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+<div class="flex min-h-screen items-center justify-center px-6 py-12">
+
+    <main class="w-full max-w-lg text-center">
+
+        <!-- Illustration -->
+        <div class="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-3xl bg-red-50 text-red-600">
+            <i data-lucide="server-crash" class="h-12 w-12"></i>
+        </div>
+
+        <!-- Error code -->
+        <p class="text-8xl font-extrabold tracking-tight text-red-600">
+            500
+        </p>
+
+        <!-- Title -->
+        <h1 class="mt-6 text-3xl font-bold tracking-tight text-slate-900">
+            Erreur serveur
+        </h1>
+
+        <!-- Description -->
+        <p class="mx-auto mt-4 max-w-md text-base leading-7 text-slate-500">
+            Oups ! Une erreur inattendue s'est produite sur notre serveur.
+            Notre équipe technique a été informée du problème.
+        </p>
+
+        <!-- Actions -->
+        <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+
+            <a href="/clients"
+               class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+                <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+                Retour au tableau de bord
+            </a>
+
+            <button type="button"
+                    onclick="window.location.reload()"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+                <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+                Réessayer
+            </button>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="mt-16 text-xs text-slate-400">
+            Si le problème persiste, veuillez réessayer ultérieurement.
+        </p>
+
+    </main>
+
+</div>
+
+<!-- Scripts -->
+<th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
+
+</body>
+</html>

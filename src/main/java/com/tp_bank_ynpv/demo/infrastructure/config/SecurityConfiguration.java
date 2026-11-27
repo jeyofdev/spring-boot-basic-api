@@ -1,6 +1,8 @@
+
 package com.tp_bank_ynpv.demo.infrastructure.config;
 
 import com.tp_bank_ynpv.demo.infrastructure.driven.security.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,77 +13,82 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
+
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            JwtAuthenticationFilter jwtAuthenticationFilter
+            JwtAuthenticationFilter jwtAuthenticationFilter,
+            RequestMappingHandlerMapping handlerMapping
     ) throws Exception {
 
+        UnknownRouteMatcher unknownRouteMatcher =
+                new UnknownRouteMatcher(handlerMapping);
+
         return http
-                // pas de protection CSRF par session
                 .csrf(AbstractHttpConfigurer::disable)
 
-                // Pas de session HTTP
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
 
-                // Routes accessibles sans authentification
                 .authorizeHttpRequests(auth -> auth
 
-                        // Pages accessibles sans authentification
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
+                        // Routes inexistantes : laisser Spring produire la 404
+                        .requestMatchers(unknownRouteMatcher).permitAll()
+
+                        // Pages publiques
                         .requestMatchers(
-                                HttpMethod.GET,
+                                "/",
                                 "/auth/login",
                                 "/auth/register",
                                 "/clients",
                                 "/clients/**",
-                                "/accounts/**"
+                                "/error",
+                                "/error/**"
                         ).permitAll()
 
-                        // Endpoints d'authentification
+                        // Ressources statiques
                         .requestMatchers(
-                                HttpMethod.POST,
-                                "/auth/register",
-                                "/auth/login"
+                                "/js/**",
+                                "/css/**"
                         ).permitAll()
 
-                        .requestMatchers("/js/**", "/css/**").permitAll()
-
-                        // Swagger
+                        // Documentation
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**"
                         ).permitAll()
 
-                        // Le reste nécessite un JWT valide
+                        // Routes existantes protégées
                         .anyRequest().authenticated()
                 )
 
-                // Désactivation des authentifications automatiques
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
 
-                // Ajout du filtre JWT avant le filtre d'authentification classique
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
                 )
 
                 .exceptionHandling(exception -> exception
-                        .authenticationEntryPoint((request, response, authException) -> {
-                            response.sendError(
-                                    HttpServletResponse.SC_UNAUTHORIZED,
-                                    "Unauthorized"
-                            );
-                        })
+                        .authenticationEntryPoint((request, response, authException) ->
+                                response.sendError(
+                                        HttpServletResponse.SC_UNAUTHORIZED,
+                                        "Unauthorized"
+                                )
+                        )
                 )
 
                 .build();
     }
+
 }
