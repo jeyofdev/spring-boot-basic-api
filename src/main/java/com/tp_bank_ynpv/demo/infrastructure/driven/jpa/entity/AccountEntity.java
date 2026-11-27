@@ -1,4 +1,4 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity;
 
 import com.tp_bank_ynpv.demo.domain.type.AccountTypeEnum;
 import jakarta.persistence.*;

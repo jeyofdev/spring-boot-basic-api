@@ -11,7 +11,6 @@ import javax.crypto.SecretKey;
 
 @Service
 public class JwtService {
-
     private final SecretKey secretKey;
 
     public JwtService(

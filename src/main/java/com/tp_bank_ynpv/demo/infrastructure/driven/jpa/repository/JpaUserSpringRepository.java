@@ -1,7 +1,8 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository;
 
 import com.tp_bank_ynpv.demo.domain.model.User;
 import com.tp_bank_ynpv.demo.domain.port.UserRepository;
+import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.UserEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;

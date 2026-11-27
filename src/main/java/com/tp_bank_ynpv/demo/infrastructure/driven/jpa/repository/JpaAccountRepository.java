@@ -1,7 +1,8 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository;
 
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
+import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.AccountEntity;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 

@@ -1,7 +1,8 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository;
 
 import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
+import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.ClientEntity;
 
 import java.util.List;
 import java.util.Optional;

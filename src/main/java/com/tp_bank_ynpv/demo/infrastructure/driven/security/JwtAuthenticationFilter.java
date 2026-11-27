@@ -1,7 +1,6 @@
 
 package com.tp_bank_ynpv.demo.infrastructure.driven.security;
 
-import com.tp_bank_ynpv.demo.domain.security.AuthenticatedUser;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,8 +28,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain
     ) throws ServletException, IOException {
-
-        // Récupération du header Authorization
         String authorization = request.getHeader("Authorization");
 
         // Aucun JWT fourni : continuer la chaîne de filtres
@@ -39,10 +36,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
 
-        // Extraction du JWT
         String token = authorization.substring(7);
 
-        // Vérification du JWT
         if (jwtService.isTokenValid(token)
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
 
@@ -71,7 +66,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     .setAuthentication(authentication);
         }
 
-        // Continuer la chaîne de filtres
         filterChain.doFilter(request, response);
     }
 }

@@ -1,5 +1,6 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository;
 
+import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.ClientEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface JpaClientRepository extends JpaRepository<ClientEntity, String> {

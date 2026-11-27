@@ -4,7 +4,7 @@ import com.tp_bank_ynpv.demo.domain.exception.AccountAlreadyExistsException;
 import com.tp_bank_ynpv.demo.domain.exception.AccountNotFoundException;
 import com.tp_bank_ynpv.demo.domain.exception.ClientAlreadyExistsException;
 import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
-import com.tp_bank_ynpv.demo.infrastructure.driving.dto.ValidationErrorDTO;
+import com.tp_bank_ynpv.demo.infrastructure.driving.dto.error.ValidationErrorDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;

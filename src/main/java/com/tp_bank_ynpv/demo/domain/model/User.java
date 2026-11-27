@@ -8,7 +8,6 @@ public record User(
         String email,
         String passwordHash
 ) {
-
     public User {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("User ID cannot be empty");

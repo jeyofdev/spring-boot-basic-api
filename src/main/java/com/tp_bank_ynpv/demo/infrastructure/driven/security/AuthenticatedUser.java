@@ -1,4 +1,4 @@
-package com.tp_bank_ynpv.demo.domain.security;
+package com.tp_bank_ynpv.demo.infrastructure.driven.security;
 
 public record AuthenticatedUser(
         String id,
