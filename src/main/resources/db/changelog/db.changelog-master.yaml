@@ -28,3 +28,5 @@ databaseChangeLog:
       file: db/changelog/changes/002-create-accounts.yaml
   - include:
       file: db/changelog/changes/003-create-users.yaml
+  - include:
+      file: db/changelog/changes/004-create-stock-quotes.yaml

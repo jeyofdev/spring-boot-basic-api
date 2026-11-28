@@ -50,6 +50,8 @@ public class SecurityConfiguration {
                                 "/auth/register",
                                 "/clients",
                                 "/clients/**",
+                                "/stock-quotes/",
+                                "/stock-quotes/**",
                                 "/error",
                                 "/error/**"
                         ).permitAll()
