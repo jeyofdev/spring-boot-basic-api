@@ -1,342 +1,386 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/head :: head('Connexion')}"></head>
 
-<head th:replace="~{fragments/head :: head('Connexion')}"></head>
-
-<body class="min-h-screen bg-slate-100">
-
-<div
-        x-data="loginForm()"
-        x-init="checkAuthentication()"
-        class="flex min-h-screen items-center justify-center p-4 lg:p-8"
->
-    <div class="grid w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl lg:min-h-[680px] lg:grid-cols-2">
-
+  <body class="min-h-screen bg-slate-100">
+    <div
+      x-data="loginForm()"
+      x-init="checkAuthentication()"
+      class="flex min-h-screen items-center justify-center p-4 lg:p-8"
+    >
+      <div
+        class="grid w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl lg:min-h-[680px] lg:grid-cols-2"
+      >
         <!-- Panneau gauche -->
-        <section class="relative hidden flex-col justify-between overflow-hidden bg-slate-950 p-12 text-white lg:flex">
+        <section
+          class="relative hidden flex-col justify-between overflow-hidden bg-slate-950 p-12 text-white lg:flex"
+        >
+          <!-- Décoration -->
+          <div
+            class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"
+          ></div>
+          <div
+            class="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl"
+          ></div>
 
-            <!-- Décoration -->
-            <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"></div>
-            <div class="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+          <!-- Logo -->
+          <div class="relative z-10 flex items-center gap-3">
+            <div
+              class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600"
+            >
+              <i data-lucide="landmark" class="h-7 w-7"></i>
+            </div>
 
-            <!-- Logo -->
-            <div class="relative z-10 flex items-center gap-3">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600">
-                    <i data-lucide="landmark" class="h-7 w-7"></i>
+            <div>
+              <p class="text-xl font-bold tracking-wide">TP BANK</p>
+              <p class="text-xs text-slate-400">Votre banque au quotidien</p>
+            </div>
+          </div>
+
+          <!-- Présentation -->
+          <div class="relative z-10 max-w-md">
+            <span
+              class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-2 text-sm text-blue-300"
+            >
+              <span class="h-2 w-2 rounded-full bg-green-400"></span>
+              Votre espace bancaire sécurisé
+            </span>
+
+            <h1 class="text-4xl font-bold leading-tight xl:text-5xl">
+              Gérez vos finances
+              <span class="text-blue-400">en toute simplicité.</span>
+            </h1>
+
+            <p class="mt-6 text-lg leading-relaxed text-slate-400">
+              Retrouvez vos comptes, suivez vos opérations et gardez le contrôle
+              de votre argent depuis votre espace personnel.
+            </p>
+
+            <!-- Informations -->
+            <div class="mt-12 space-y-6">
+              <div class="flex items-center gap-4">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10"
+                >
+                  <i
+                    data-lucide="shield-check"
+                    class="h-5 w-5 text-blue-400"
+                  ></i>
                 </div>
-
                 <div>
-                    <p class="text-xl font-bold tracking-wide">TP BANK</p>
-                    <p class="text-xs text-slate-400">Votre banque au quotidien</p>
+                  <p class="font-semibold">Connexion sécurisée</p>
+                  <p class="text-sm text-slate-400">
+                    Vos données sont protégées.
+                  </p>
                 </div>
-            </div>
+              </div>
 
-            <!-- Présentation -->
-            <div class="relative z-10 max-w-md">
-                <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-2 text-sm text-blue-300">
-                    <span class="h-2 w-2 rounded-full bg-green-400"></span>
-                    Votre espace bancaire sécurisé
-                </span>
-
-                <h1 class="text-4xl font-bold leading-tight xl:text-5xl">
-                    Gérez vos finances
-                    <span class="text-blue-400">en toute simplicité.</span>
-                </h1>
-
-                <p class="mt-6 text-lg leading-relaxed text-slate-400">
-                    Retrouvez vos comptes, suivez vos opérations et gardez
-                    le contrôle de votre argent depuis votre espace personnel.
-                </p>
-
-                <!-- Informations -->
-                <div class="mt-12 space-y-6">
-
-                    <div class="flex items-center gap-4">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
-                            <i data-lucide="shield-check" class="h-5 w-5 text-blue-400"></i>
-                        </div>
-                        <div>
-                            <p class="font-semibold">Connexion sécurisée</p>
-                            <p class="text-sm text-slate-400">Vos données sont protégées.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
-                            <i data-lucide="wallet" class="h-5 w-5 text-blue-400"></i>
-                        </div>
-                        <div>
-                            <p class="font-semibold">Vos comptes à portée de main</p>
-                            <p class="text-sm text-slate-400">Consultez vos informations facilement.</p>
-                        </div>
-                    </div>
-
+              <div class="flex items-center gap-4">
+                <div
+                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10"
+                >
+                  <i data-lucide="wallet" class="h-5 w-5 text-blue-400"></i>
                 </div>
+                <div>
+                  <p class="font-semibold">Vos comptes à portée de main</p>
+                  <p class="text-sm text-slate-400">
+                    Consultez vos informations facilement.
+                  </p>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <!-- Footer -->
-            <div class="relative z-10 text-sm text-slate-500">
-                © 2026 TP Bank. Tous droits réservés.
-            </div>
-
+          <!-- Footer -->
+          <div class="relative z-10 text-sm text-slate-500">
+            © 2026 TP Bank. Tous droits réservés.
+          </div>
         </section>
 
         <!-- Panneau droit -->
         <main class="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16">
+          <!-- Logo mobile -->
+          <div class="mb-12 flex items-center gap-3 lg:hidden">
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white"
+            >
+              <i data-lucide="landmark" class="h-6 w-6"></i>
+            </div>
+            <span class="text-xl font-bold text-slate-900">TP BANK</span>
+          </div>
 
-            <!-- Logo mobile -->
-            <div class="mb-12 flex items-center gap-3 lg:hidden">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white">
-                    <i data-lucide="landmark" class="h-6 w-6"></i>
-                </div>
-                <span class="text-xl font-bold text-slate-900">TP BANK</span>
+          <div class="mx-auto w-full max-w-md">
+            <!-- En-tête -->
+            <div class="mb-10">
+              <p
+                class="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-600"
+              >
+                Espace client
+              </p>
+
+              <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+                Bon retour !
+              </h2>
+
+              <p class="mt-3 text-slate-500">
+                Connectez-vous pour accéder à votre espace bancaire.
+              </p>
             </div>
 
-            <div class="mx-auto w-full max-w-md">
+            <!-- Formulaire -->
+            <form @submit.prevent="submitLogin()" class="space-y-6">
+              <!-- Email -->
+              <div>
+                <label
+                  for="email"
+                  class="mb-2 block text-sm font-semibold text-slate-700"
+                >
+                  Adresse email
+                </label>
 
-                <!-- En-tête -->
-                <div class="mb-10">
-                    <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-600">
-                        Espace client
-                    </p>
+                <div class="relative">
+                  <i
+                    data-lucide="mail"
+                    class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+                  ></i>
 
-                    <h2 class="text-3xl font-bold tracking-tight text-slate-900">
-                        Bon retour !
-                    </h2>
+                  <input
+                    id="email"
+                    type="email"
+                    x-model.trim="email"
+                    autocomplete="email"
+                    placeholder="nom@exemple.fr"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                  />
+                </div>
+              </div>
 
-                    <p class="mt-3 text-slate-500">
-                        Connectez-vous pour accéder à votre espace bancaire.
-                    </p>
+              <!-- Mot de passe -->
+              <div>
+                <div class="mb-2 flex items-center justify-between">
+                  <label
+                    for="password"
+                    class="block text-sm font-semibold text-slate-700"
+                  >
+                    Mot de passe
+                  </label>
                 </div>
 
-                <!-- Formulaire -->
-                <form @submit.prevent="submitLogin()" class="space-y-6">
+                <div class="relative">
+                  <i
+                    data-lucide="lock"
+                    class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+                  ></i>
 
-                    <!-- Email -->
-                    <div>
-                        <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">
-                            Adresse email
-                        </label>
+                  <input
+                    id="password"
+                    :type="showPassword ? 'text' : 'password'"
+                    x-model="password"
+                    autocomplete="current-password"
+                    placeholder="Votre mot de passe"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-12 text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                  />
 
-                        <div class="relative">
-                            <i data-lucide="mail"
-                               class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
-
-                            <input
-                                    id="email"
-                                    type="email"
-                                    x-model.trim="email"
-                                    autocomplete="email"
-                                    placeholder="nom@exemple.fr"
-                                    required
-                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
-                            >
-                        </div>
-                    </div>
-
-                    <!-- Mot de passe -->
-                    <div>
-                        <div class="mb-2 flex items-center justify-between">
-                            <label for="password" class="block text-sm font-semibold text-slate-700">
-                                Mot de passe
-                            </label>
-                        </div>
-
-                        <div class="relative">
-                            <i data-lucide="lock"
-                               class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
-
-                            <input
-                                    id="password"
-                                    :type="showPassword ? 'text' : 'password'"
-                                    x-model="password"
-                                    autocomplete="current-password"
-                                    placeholder="Votre mot de passe"
-                                    required
-                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-12 text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
-                            >
-
-                            <button
-                                    type="button"
-                                    @click="showPassword = !showPassword"
-                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-slate-700"
-                                    :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
-                            >
-                                <i x-show="!showPassword" data-lucide="eye" class="h-5 w-5"></i>
-                                <i x-show="showPassword" data-lucide="eye-off" class="h-5 w-5"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Erreur -->
-                    <div
-                            x-show="errorMessage"
-                            x-cloak
-                            x-transition
-                            class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-                    >
-                        <i data-lucide="alert-circle" class="mt-0.5 h-5 w-5 shrink-0"></i>
-                        <p x-text="errorMessage"></p>
-                    </div>
-
-                    <!-- Connexion -->
-                    <button
-                            type="submit"
-                            :disabled="loading"
-                            class="flex w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-                    >
-                        <span x-show="!loading" class="flex items-center gap-2">
-                            Se connecter
-                            <i data-lucide="arrow-right" class="h-5 w-5"></i>
-                        </span>
-
-                        <span x-show="loading" class="flex items-center gap-2">
-                            <i data-lucide="loader-circle" class="h-5 w-5 animate-spin"></i>
-                            Connexion en cours...
-                        </span>
-                    </button>
-
-                </form>
-
-                <!-- Lien connexion -->
-                <div class="mt-8 text-center text-sm text-slate-500">
-                    Vous n'avez pas de compte ?
-
-                    <a
-                            th:href="@{/auth/register}"
-                            href="/auth/register"
-                            class="font-semibold text-blue-600 transition hover:text-blue-700"
-                    >
-                        S'incrire
-                    </a>
+                  <button
+                    type="button"
+                    @click="showPassword = !showPassword"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-slate-700"
+                    :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+                  >
+                    <i
+                      x-show="!showPassword"
+                      data-lucide="eye"
+                      class="h-5 w-5"
+                    ></i>
+                    <i
+                      x-show="showPassword"
+                      data-lucide="eye-off"
+                      class="h-5 w-5"
+                    ></i>
+                  </button>
                 </div>
+              </div>
 
-                <!-- Sécurité -->
-                <div class="mt-10 flex items-center justify-center gap-2 text-sm text-slate-400">
-                    <i data-lucide="shield-check" class="h-4 w-4"></i>
-                    <span>Connexion protégée et sécurisée</span>
-                </div>
+              <!-- Erreur -->
+              <div
+                x-show="errorMessage"
+                x-cloak
+                x-transition
+                class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+              >
+                <i
+                  data-lucide="alert-circle"
+                  class="mt-0.5 h-5 w-5 shrink-0"
+                ></i>
+                <p x-text="errorMessage"></p>
+              </div>
 
+              <!-- Connexion -->
+              <button
+                type="submit"
+                :disabled="loading"
+                class="flex w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+              >
+                <span x-show="!loading" class="flex items-center gap-2">
+                  Se connecter
+                  <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                </span>
+
+                <span x-show="loading" class="flex items-center gap-2">
+                  <i
+                    data-lucide="loader-circle"
+                    class="h-5 w-5 animate-spin"
+                  ></i>
+                  Connexion en cours...
+                </span>
+              </button>
+            </form>
+
+            <!-- Lien connexion -->
+            <div class="mt-8 text-center text-sm text-slate-500">
+              Vous n'avez pas de compte ?
+
+              <a
+                th:href="@{/auth/register}"
+                href="/auth/register"
+                class="font-semibold text-blue-600 transition hover:text-blue-700"
+              >
+                S'incrire
+              </a>
             </div>
 
+            <!-- Sécurité -->
+            <div
+              class="mt-10 flex items-center justify-center gap-2 text-sm text-slate-400"
+            >
+              <i data-lucide="shield-check" class="h-4 w-4"></i>
+              <span>Connexion protégée et sécurisée</span>
+            </div>
+          </div>
         </main>
-
+      </div>
     </div>
 
-</div>
+    <!-- Alpine.js -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
 
-<!-- Alpine.js -->
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-<!-- Login -->
-<script>
-    function loginForm() {
+    <!-- Login -->
+    <script>
+      function loginForm() {
         return {
-            email: '',
-            password: '',
-            loading: false,
-            errorMessage: '',
-            showPassword: false,
+          email: "",
+          password: "",
+          loading: false,
+          errorMessage: "",
+          showPassword: false,
 
-            // Authentication
-            checkAuthentication() {
-                const token = localStorage.getItem('token');
+          // Authentication
+          checkAuthentication() {
+            const token = localStorage.getItem("token");
 
-                // Utilisateur non connecté : rester sur la page login
-                if (!token) return;
+            // Utilisateur non connecté : rester sur la page login
+            if (!token) return;
 
-                const previousUrl = document.referrer;
-                let redirectUrl = '/clients';
+            const previousUrl = document.referrer;
+            let redirectUrl = "/clients";
 
-                // Vérifier que la page précédente appartient au même domaine
-                if (previousUrl) {
-                    try {
-                        const url = new URL(previousUrl);
+            // Vérifier que la page précédente appartient au même domaine
+            if (previousUrl) {
+              try {
+                const url = new URL(previousUrl);
 
-                        if (
-                            url.origin === window.location.origin &&
-                            url.pathname !== window.location.pathname
-                        ) {
-                            redirectUrl = url.href;
-                        }
-                    } catch (error) {
-                        console.error('URL précédente invalide :', error);
-                    }
+                if (
+                  url.origin === window.location.origin &&
+                  url.pathname !== window.location.pathname
+                ) {
+                  redirectUrl = url.href;
                 }
-
-                window.location.replace(redirectUrl);
-            },
-
-            async submitLogin() {
-                this.loading = true;
-                this.errorMessage = '';
-
-                try {
-                    const response = await fetch('/auth/login', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            email: this.email,
-                            password: this.password
-                        })
-                    });
-
-                    const rawResponse = await response.text();
-
-                    console.log('HTTP Status :', response.status);
-                    console.log('Réponse brute :', rawResponse);
-
-                    if (!response.ok) {
-                        throw new Error('Identifiants incorrects.');
-                    }
-
-                    const data = JSON.parse(rawResponse);
-
-                    console.log('Données reçues :', data);
-
-                    if (!data.token) {
-                        throw new Error('Aucun token reçu.');
-                    }
-
-                    // Stockage du JWT
-                    localStorage.setItem('token', data.token);
-
-                    // Stockage des informations utilisateur
-                    localStorage.setItem('user', JSON.stringify({
-                        id: data.id,
-                        clientId: data.clientId,
-                        email: data.email
-                    }));
-
-                    console.log('JWT enregistré :', localStorage.getItem('token'));
-                    console.log('Utilisateur enregistré :', localStorage.getItem('user'));
-
-                    // Redirection
-                    window.location.href = '/clients';
-
-                } catch (error) {
-                    console.error('Erreur de connexion :', error);
-                    this.errorMessage = error.message;
-
-                } finally {
-                    this.loading = false;
-                }
+              } catch (error) {
+                console.error("URL précédente invalide :", error);
+              }
             }
+
+            window.location.replace(redirectUrl);
+          },
+
+          async submitLogin() {
+            this.loading = true;
+            this.errorMessage = "";
+
+            try {
+              const response = await fetch("/auth/login", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Accept: "application/json",
+                },
+                body: JSON.stringify({
+                  email: this.email,
+                  password: this.password,
+                }),
+              });
+
+              const rawResponse = await response.text();
+
+              console.log("HTTP Status :", response.status);
+              console.log("Réponse brute :", rawResponse);
+
+              if (!response.ok) {
+                throw new Error("Identifiants incorrects.");
+              }
+
+              const data = JSON.parse(rawResponse);
+
+              console.log("Données reçues :", data);
+
+              if (!data.token) {
+                throw new Error("Aucun token reçu.");
+              }
+
+              // Stockage du JWT
+              localStorage.setItem("token", data.token);
+
+              // Stockage des informations utilisateur
+              localStorage.setItem(
+                "user",
+                JSON.stringify({
+                  id: data.id,
+                  clientId: data.clientId,
+                  email: data.email,
+                }),
+              );
+
+              console.log("JWT enregistré :", localStorage.getItem("token"));
+              console.log(
+                "Utilisateur enregistré :",
+                localStorage.getItem("user"),
+              );
+
+              // Redirection
+              window.location.href = "/clients";
+            } catch (error) {
+              console.error("Erreur de connexion :", error);
+              this.errorMessage = error.message;
+            } finally {
+              this.loading = false;
+            }
+          },
         };
-    }
-</script>
+      }
+    </script>
 
-<!-- Actualisation des icônes Lucide -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
+    <!-- Actualisation des icônes Lucide -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
         if (window.lucide) {
-            lucide.createIcons();
+          lucide.createIcons();
         }
-    });
-</script>
-
-</body>
+      });
+    </script>
+  </body>
 </html>

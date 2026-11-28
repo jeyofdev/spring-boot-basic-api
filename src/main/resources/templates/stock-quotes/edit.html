@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/head :: head('client')}"></head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <div class="flex min-h-screen">
+      <aside th:replace="~{fragments/aside :: aside('stock-quotes')}"></aside>
+
+      <main class="flex-1 min-w-0">
+        <header
+          th:replace="~{fragments/header :: header('Modifier une cotation')}"
+        ></header>
+
+        <section class="p-6 lg:p-8" x-data="editStockQuote()" x-init="load()">
+          <div class="mb-8">
+            <a
+              href="/stock-quotes"
+              class="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 mb-4"
+            >
+              <i data-lucide="arrow-left" class="size-4"></i>
+              Retour aux cotations
+            </a>
+
+            <h1 class="text-2xl font-bold">Modifier une cotation</h1>
+            <p class="mt-1 text-sm text-slate-500">
+              Modifier les informations d'une action
+            </p>
+          </div>
+
+          <div
+            class="max-w-2xl rounded-xl border border-slate-200 bg-white p-6"
+          >
+            <!-- Loading -->
+            <div x-show="loading" class="py-12 text-center text-slate-500">
+              <i
+                data-lucide="loader-circle"
+                class="size-7 animate-spin mx-auto mb-3"
+              ></i>
+              Chargement de la cotation...
+            </div>
+
+            <template x-if="!loading && !error">
+              <form @submit.prevent="update()">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-sm font-medium mb-2">
+                      Symbole
+                    </label>
+
+                    <input
+                      type="text"
+                      x-model.trim="form.symbol"
+                      required
+                      maxlength="20"
+                      class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-2">
+                      Entreprise
+                    </label>
+
+                    <input
+                      type="text"
+                      x-model.trim="form.company"
+                      required
+                      maxlength="255"
+                      class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-2"> Prix </label>
+
+                    <input
+                      type="number"
+                      x-model.number="form.price"
+                      min="0"
+                      step="0.01"
+                      required
+                      class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-2">
+                      Devise
+                    </label>
+
+                    <select
+                      x-model="form.currency"
+                      required
+                      class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    >
+                      <option value="EUR">EUR - Euro</option>
+                      <option value="USD">USD - Dollar américain</option>
+                      <option value="GBP">GBP - Livre sterling</option>
+                      <option value="CHF">CHF - Franc suisse</option>
+                    </select>
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label class="block text-sm font-medium mb-2">
+                      Variation (%)
+                    </label>
+
+                    <input
+                      type="number"
+                      x-model.number="form.changePercent"
+                      step="0.01"
+                      required
+                      class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  x-show="error"
+                  x-text="error"
+                  class="mt-5 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-600"
+                ></div>
+
+                <div class="flex justify-end gap-3 mt-8">
+                  <a
+                    href="/stock-quotes"
+                    class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                  >
+                    Annuler
+                  </a>
+
+                  <button
+                    type="submit"
+                    :disabled="saving"
+                    class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                  >
+                    <span
+                      x-text="saving ? 'Modification...' : 'Enregistrer les modifications'"
+                    ></span>
+                  </button>
+                </div>
+              </form>
+            </template>
+
+            <div
+              x-show="!loading && error && !form.symbol"
+              class="text-center py-8"
+            >
+              <p class="text-slate-600 mb-4" x-text="error"></p>
+              <a
+                href="/stock-quotes"
+                class="text-sm font-medium text-blue-600 hover:text-blue-700"
+              >
+                Retour aux cotations
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function editStockQuote() {
+        return {
+          id: window.location.pathname.split("/")[2],
+          loading: true,
+          saving: false,
+          error: "",
+
+          form: {
+            symbol: "",
+            company: "",
+            price: null,
+            currency: "EUR",
+            changePercent: 0,
+          },
+
+          async request(url, options = {}) {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+              window.location.href = "/auth/login";
+              throw new Error("Authentification requise");
+            }
+
+            const response = await fetch(url, {
+              ...options,
+              headers: {
+                Authorization: `Bearer ${token}`,
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+              },
+            });
+
+            if (response.status === 401 || response.status === 403) {
+              localStorage.removeItem("token");
+              localStorage.removeItem("user");
+              window.location.href = "/auth/login";
+              throw new Error("Session expirée");
+            }
+
+            if (!response.ok) {
+              throw new Error(`Erreur HTTP ${response.status}`);
+            }
+
+            return response.status === 204 ? null : response.json();
+          },
+
+          async load() {
+            try {
+              const quote = await this.request(`/api/stock-quotes/${this.id}`);
+
+              this.form = {
+                symbol: quote.symbol,
+                company: quote.company,
+                price: quote.price,
+                currency: quote.currency,
+                changePercent: quote.changePercent,
+              };
+            } catch (error) {
+              this.error = error.message;
+            } finally {
+              this.loading = false;
+            }
+          },
+
+          async update() {
+            if (this.saving) return;
+
+            this.saving = true;
+            this.error = "";
+
+            try {
+              await this.request(`/api/stock-quotes/${this.id}`, {
+                method: "PUT",
+                body: JSON.stringify(this.form),
+              });
+
+              window.location.href = "/stock-quotes";
+            } catch (error) {
+              this.error = error.message;
+            } finally {
+              this.saving = false;
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>

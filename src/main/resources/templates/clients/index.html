@@ -1,333 +1,458 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clients - TP Bank</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
     <style>
-        [x-cloak] {
-            display: none !important;
-        }
+      [x-cloak] {
+        display: none !important;
+      }
     </style>
-</head>
-<body class="min-h-screen bg-slate-50 text-slate-800" x-data="clientsPage()" x-init="init()">
-<div class="flex min-h-screen">
-    <aside th:replace="~{fragments/aside :: aside('client')}"></aside>
+  </head>
+  <body
+    class="min-h-screen bg-slate-50 text-slate-800"
+    x-data="clientsPage()"
+    x-init="init()"
+  >
+    <div class="flex min-h-screen">
+      <aside th:replace="~{fragments/aside :: aside('client')}"></aside>
 
-    <!-- Main -->
-    <main class="min-w-0 flex-1 flex flex-col">
+      <!-- Main -->
+      <main class="min-w-0 flex-1 flex flex-col">
         <header th:replace="~{fragments/header :: header('client')}"></header>
 
         <div class="flex-1 mx-auto w-full max-w-7xl space-y-8 p-6 md:p-10">
-            <!-- Page heading -->
-            <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <!-- Page heading -->
+          <section
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
+          >
+            <div>
+              <h1 class="text-2xl md:text-3xl font-bold text-slate-900">
+                Bienvenue sur TP Bank 👋
+              </h1>
+              <p class="text-slate-500 mt-2">
+                Gérez les clients et les comptes de votre établissement
+                bancaire.
+              </p>
+            </div>
+            <a
+              href="/clients/new"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition shadow-sm"
+            >
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+              Nouveau client
+            </a>
+          </section>
+
+          <!-- Statistics -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Total clients -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Bienvenue sur TP Bank 👋</h1>
-                    <p class="text-slate-500 mt-2">Gérez les clients et les comptes de votre établissement bancaire.</p>
+                  <p class="text-sm text-slate-500 font-medium">
+                    Total clients
+                  </p>
+                  <p
+                    class="text-3xl font-bold text-slate-900 mt-3"
+                    x-text="totalClients"
+                  ></p>
+                  <p class="text-xs text-slate-400 mt-2">Clients enregistrés</p>
                 </div>
-                <a href="/clients/new"
-                   class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition shadow-sm">
-                    <i data-lucide="user-plus" class="w-5 h-5"></i>
-                    Nouveau client
-                </a>
-            </section>
-
-            <!-- Statistics -->
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Total clients -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm text-slate-500 font-medium">Total clients</p>
-                            <p class="text-3xl font-bold text-slate-900 mt-3" x-text="totalClients"></p>
-                            <p class="text-xs text-slate-400 mt-2">Clients enregistrés</p>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <i data-lucide="users" class="w-6 h-6"></i>
-                        </div>
-                    </div>
+                <div
+                  class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"
+                >
+                  <i data-lucide="users" class="w-6 h-6"></i>
                 </div>
+              </div>
+            </div>
 
-                <!-- Accounts -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm text-slate-500 font-medium">Comptes bancaires</p>
-                            <p class="text-3xl font-bold text-slate-900 mt-3">—</p>
-                            <p class="text-xs text-slate-400 mt-2">Non chargés sur cette page</p>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
-                            <i data-lucide="wallet" class="w-6 h-6"></i>
-                        </div>
-                    </div>
+            <!-- Accounts -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-500 font-medium">
+                    Comptes bancaires
+                  </p>
+                  <p class="text-3xl font-bold text-slate-900 mt-3">—</p>
+                  <p class="text-xs text-slate-400 mt-2">
+                    Non chargés sur cette page
+                  </p>
                 </div>
-
-                <!-- API status -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm text-slate-500 font-medium">État du système</p>
-                            <p class="text-3xl font-bold mt-3"
-                               :class="apiConnected ? 'text-emerald-600' : 'text-slate-400'"
-                               x-text="apiConnected ? 'Actif' : (loading ? '...' : 'Erreur')"></p>
-                            <p class="text-xs text-slate-400 mt-2">Connexion à l'API</p>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl flex items-center justify-center"
-                             :class="apiConnected ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'">
-                            <i data-lucide="activity" class="w-6 h-6"></i>
-                        </div>
-                    </div>
+                <div
+                  class="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center"
+                >
+                  <i data-lucide="wallet" class="w-6 h-6"></i>
                 </div>
-            </section>
+              </div>
+            </div>
 
-            <!-- Clients list -->
-            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <!-- List header -->
-                <div class="p-6 border-b border-slate-200">
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900">Liste des clients</h2>
-                            <p class="text-sm text-slate-500 mt-1">Consultez et gérez les clients enregistrés dans votre
-                                établissement.</p>
-                        </div>
-
-                        <!-- Search -->
-                        <div class="relative w-full md:w-72">
-                            <i data-lucide="search"
-                               class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
-                            <input type="search" x-model.debounce.200ms="search" placeholder="Rechercher un client..."
-                                   class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition">
-                        </div>
-                    </div>
-                    <div class="mt-5 flex items-center gap-2 text-sm text-slate-500">
-                        <i data-lucide="users" class="w-4 h-4"></i>
-                        <span><strong class="text-slate-800" x-text="filteredClients.length"></strong> client(s) affiché(s)</span>
-                    </div>
+            <!-- API status -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-500 font-medium">
+                    État du système
+                  </p>
+                  <p
+                    class="text-3xl font-bold mt-3"
+                    :class="apiConnected ? 'text-emerald-600' : 'text-slate-400'"
+                    x-text="apiConnected ? 'Actif' : (loading ? '...' : 'Erreur')"
+                  ></p>
+                  <p class="text-xs text-slate-400 mt-2">Connexion à l'API</p>
                 </div>
+                <div
+                  class="w-12 h-12 rounded-xl flex items-center justify-center"
+                  :class="apiConnected ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'"
+                >
+                  <i data-lucide="activity" class="w-6 h-6"></i>
+                </div>
+              </div>
+            </div>
+          </section>
 
-                <!-- Loading -->
-                <div x-show="loading" class="flex flex-col items-center justify-center py-16">
-                    <i data-lucide="loader-circle" class="w-8 h-8 text-blue-600 animate-spin"></i>
-                    <p class="text-sm text-slate-500 mt-4">Chargement des clients...</p>
+          <!-- Clients list -->
+          <section
+            class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+          >
+            <!-- List header -->
+            <div class="p-6 border-b border-slate-200">
+              <div
+                class="flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+              >
+                <div>
+                  <h2 class="text-lg font-bold text-slate-900">
+                    Liste des clients
+                  </h2>
+                  <p class="text-sm text-slate-500 mt-1">
+                    Consultez et gérez les clients enregistrés dans votre
+                    établissement.
+                  </p>
                 </div>
 
-                <!-- Error -->
-                <div x-show="!loading && error" x-cloak class="m-6 p-5 rounded-xl bg-red-50 border border-red-100">
-                    <div class="flex items-start gap-3">
-                        <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 mt-0.5"></i>
-                        <div>
-                            <p class="font-semibold text-red-800">Impossible de charger les clients</p>
-                            <p class="text-sm text-red-600 mt-1" x-text="error"></p>
-                            <button type="button" @click="loadClients()"
-                                    class="mt-3 text-sm font-semibold text-red-700 hover:text-red-900 underline">
-                                Réessayer
-                            </button>
-                        </div>
-                    </div>
+                <!-- Search -->
+                <div class="relative w-full md:w-72">
+                  <i
+                    data-lucide="search"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                  ></i>
+                  <input
+                    type="search"
+                    x-model.debounce.200ms="search"
+                    placeholder="Rechercher un client..."
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                  />
                 </div>
+              </div>
+              <div class="mt-5 flex items-center gap-2 text-sm text-slate-500">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span
+                  ><strong
+                    class="text-slate-800"
+                    x-text="filteredClients.length"
+                  ></strong>
+                  client(s) affiché(s)</span
+                >
+              </div>
+            </div>
 
-                <!-- Table -->
-                <div x-show="!loading && !error" x-cloak class="overflow-x-auto">
-                    <table class="w-full text-left">
-                        <thead class="bg-slate-50 border-b border-slate-200">
-                        <tr class="text-xs uppercase tracking-wider text-slate-500">
-                            <th class="px-6 py-4 font-semibold">Identifiant</th>
-                            <th class="px-6 py-4 font-semibold">Prénom</th>
-                            <th class="px-6 py-4 font-semibold">Nom</th>
-                            <th class="px-6 py-4 font-semibold">Statut</th>
-                            <th class="px-6 py-4 font-semibold text-right">Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100">
-                        <template x-for="client in filteredClients" :key="client.id">
-                            <tr class="hover:bg-slate-50 transition">
-                                <td class="px-6 py-4">
-                                    <span class="font-mono text-xs text-slate-500" x-text="client.id"></span>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <span class="text-sm font-medium text-slate-800" x-text="client.firstName"></span>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <span class="text-sm font-medium text-slate-800" x-text="client.lastName"></span>
-                                </td>
-                                <td class="px-6 py-4">
-                                        <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold"
-                                              :class="client.active === false ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'">
-                                            <span class="w-1.5 h-1.5 rounded-full"
-                                                  :class="client.active === false ? 'bg-red-500' : 'bg-emerald-500'"></span>
-                                            <span x-text="client.active === false ? 'Inactif' : 'Actif'"></span>
-                                        </span>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <div class="flex items-center justify-end gap-2">
-                                        <a :href="`/clients/${encodeURIComponent(client.id)}`" title="Consulter"
-                                           class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition">
-                                            <i data-lucide="eye" class="w-4 h-4"></i>
-                                        </a>
-                                        <a :href="`/clients/${encodeURIComponent(client.id)}/edit`" title="Modifier"
-                                           class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition">
-                                            <i data-lucide="pencil" class="w-4 h-4"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </template>
-                        <!-- Empty state -->
-                        <tr x-show="filteredClients.length === 0">
-                            <td colspan="5" class="px-6 py-16 text-center">
-                                <div class="flex flex-col items-center">
-                                    <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-4">
-                                        <i data-lucide="users" class="w-7 h-7 text-slate-400"></i>
-                                    </div>
-                                    <p class="font-semibold text-slate-700">Aucun client trouvé</p>
-                                    <p class="text-sm text-slate-400 mt-1">Aucun client ne correspond à votre
-                                        recherche.</p>
-                                </div>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+            <!-- Loading -->
+            <div
+              x-show="loading"
+              class="flex flex-col items-center justify-center py-16"
+            >
+              <i
+                data-lucide="loader-circle"
+                class="w-8 h-8 text-blue-600 animate-spin"
+              ></i>
+              <p class="text-sm text-slate-500 mt-4">
+                Chargement des clients...
+              </p>
+            </div>
+
+            <!-- Error -->
+            <div
+              x-show="!loading && error"
+              x-cloak
+              class="m-6 p-5 rounded-xl bg-red-50 border border-red-100"
+            >
+              <div class="flex items-start gap-3">
+                <i
+                  data-lucide="alert-circle"
+                  class="w-5 h-5 text-red-600 mt-0.5"
+                ></i>
+                <div>
+                  <p class="font-semibold text-red-800">
+                    Impossible de charger les clients
+                  </p>
+                  <p class="text-sm text-red-600 mt-1" x-text="error"></p>
+                  <button
+                    type="button"
+                    @click="loadClients()"
+                    class="mt-3 text-sm font-semibold text-red-700 hover:text-red-900 underline"
+                  >
+                    Réessayer
+                  </button>
                 </div>
-            </section>
-            <!-- Footer -->
-            <footer class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 pb-4">
-                <p>TP Bank · Application de gestion bancaire</p>
-                <p>Données issues de votre base PostgreSQL.</p>
-            </footer>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div x-show="!loading && !error" x-cloak class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-slate-50 border-b border-slate-200">
+                  <tr class="text-xs uppercase tracking-wider text-slate-500">
+                    <th class="px-6 py-4 font-semibold">Identifiant</th>
+                    <th class="px-6 py-4 font-semibold">Prénom</th>
+                    <th class="px-6 py-4 font-semibold">Nom</th>
+                    <th class="px-6 py-4 font-semibold">Statut</th>
+                    <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <template x-for="client in filteredClients" :key="client.id">
+                    <tr class="hover:bg-slate-50 transition">
+                      <td class="px-6 py-4">
+                        <span
+                          class="font-mono text-xs text-slate-500"
+                          x-text="client.id"
+                        ></span>
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="text-sm font-medium text-slate-800"
+                          x-text="client.firstName"
+                        ></span>
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="text-sm font-medium text-slate-800"
+                          x-text="client.lastName"
+                        ></span>
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold"
+                          :class="client.active === false ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'"
+                        >
+                          <span
+                            class="w-1.5 h-1.5 rounded-full"
+                            :class="client.active === false ? 'bg-red-500' : 'bg-emerald-500'"
+                          ></span>
+                          <span
+                            x-text="client.active === false ? 'Inactif' : 'Actif'"
+                          ></span>
+                        </span>
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="flex items-center justify-end gap-2">
+                          <a
+                            :href="`/clients/${encodeURIComponent(client.id)}`"
+                            title="Consulter"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition"
+                          >
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                          </a>
+                          <a
+                            :href="`/clients/${encodeURIComponent(client.id)}/edit`"
+                            title="Modifier"
+                            class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition"
+                          >
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  </template>
+                  <!-- Empty state -->
+                  <tr x-show="filteredClients.length === 0">
+                    <td colspan="5" class="px-6 py-16 text-center">
+                      <div class="flex flex-col items-center">
+                        <div
+                          class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-4"
+                        >
+                          <i
+                            data-lucide="users"
+                            class="w-7 h-7 text-slate-400"
+                          ></i>
+                        </div>
+                        <p class="font-semibold text-slate-700">
+                          Aucun client trouvé
+                        </p>
+                        <p class="text-sm text-slate-400 mt-1">
+                          Aucun client ne correspond à votre recherche.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <!-- Footer -->
+          <footer
+            class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 pb-4"
+          >
+            <p>TP Bank · Application de gestion bancaire</p>
+            <p>Données issues de votre base PostgreSQL.</p>
+          </footer>
         </div>
-    </main>
-</div>
+      </main>
+    </div>
 
-<script>
-    function clientsPage() {
+    <script>
+      function clientsPage() {
         return {
-            // State
-            clients: [],
-            search: '',
-            loading: true,
-            error: '',
-            user: null,
-            apiConnected: false,
+          // State
+          clients: [],
+          search: "",
+          loading: true,
+          error: "",
+          user: null,
+          apiConnected: false,
 
-            // Computed properties
-            get totalClients() {
-                return this.clients.length;
-            },
+          // Computed properties
+          get totalClients() {
+            return this.clients.length;
+          },
 
-            get filteredClients() {
-                const term = this.search.toLowerCase().trim();
+          get filteredClients() {
+            const term = this.search.toLowerCase().trim();
 
-                if (!term) {
-                    return this.clients;
-                }
-
-                return this.clients.filter(client =>
-                    String(client.id ?? '').toLowerCase().includes(term) ||
-                    String(client.firstName ?? '').toLowerCase().includes(term) ||
-                    String(client.lastName ?? '').toLowerCase().includes(term)
-                );
-            },
-
-            // Initialization
-            async init() {
-                const token = this.checkAuthentication();
-
-                if (!token) {
-                    this.loading = false;
-                    return;
-                }
-
-                await this.loadClients();
-                this.refreshIcons();
-            },
-
-            // Authentication
-            checkAuthentication() {
-                const token = localStorage.getItem('token');
-
-                if (!token) {
-                    window.location.href = '/auth/login';
-                    return null;
-                }
-
-                try {
-                    this.user = JSON.parse(localStorage.getItem('user') || 'null');
-                } catch (error) {
-                    console.error('Erreur utilisateur localStorage :', error);
-                    this.user = null;
-                }
-
-                return token;
-            },
-
-            // Load clients
-            async loadClients() {
-                const token = this.checkAuthentication();
-
-                if (!token) {
-                    this.loading = false;
-                    return;
-                }
-
-                this.loading = true;
-                this.error = '';
-                this.apiConnected = false;
-
-                try {
-                    const response = await fetch('/api/clients', {
-                        method: 'GET',
-                        headers: {
-                            'Accept': 'application/json',
-                            'Authorization': `Bearer ${token}`
-                        }
-                    });
-
-                    if (response.status === 401) {
-                        this.logout();
-                        return;
-                    }
-
-                    if (response.status === 403) {
-                        throw new Error('Accès refusé. Vous ne disposez pas des autorisations nécessaires.');
-                    }
-
-                    if (!response.ok) {
-                        throw new Error(`Erreur serveur : HTTP ${response.status}`);
-                    }
-
-                    const data = await response.json();
-
-                    if (!Array.isArray(data)) {
-                        throw new Error('La réponse de l’API ne contient pas une liste de clients.');
-                    }
-
-                    this.clients = data;
-                    this.apiConnected = true;
-                } catch (error) {
-                    console.error('Erreur API clients :', error);
-                    this.error = error.message || 'Une erreur est survenue lors du chargement des clients.';
-                } finally {
-                    this.loading = false;
-                    this.refreshIcons();
-                }
-            },
-
-            // Refresh Lucide icons after Alpine rendering
-            refreshIcons() {
-                this.$nextTick(() => lucide.createIcons());
-            },
-
-            // Logout
-            logout() {
-                localStorage.removeItem('token');
-                localStorage.removeItem('user');
-                window.location.href = '/auth/login';
+            if (!term) {
+              return this.clients;
             }
+
+            return this.clients.filter(
+              (client) =>
+                String(client.id ?? "")
+                  .toLowerCase()
+                  .includes(term) ||
+                String(client.firstName ?? "")
+                  .toLowerCase()
+                  .includes(term) ||
+                String(client.lastName ?? "")
+                  .toLowerCase()
+                  .includes(term),
+            );
+          },
+
+          // Initialization
+          async init() {
+            const token = this.checkAuthentication();
+
+            if (!token) {
+              this.loading = false;
+              return;
+            }
+
+            await this.loadClients();
+            this.refreshIcons();
+          },
+
+          // Authentication
+          checkAuthentication() {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+              window.location.href = "/auth/login";
+              return null;
+            }
+
+            try {
+              this.user = JSON.parse(localStorage.getItem("user") || "null");
+            } catch (error) {
+              console.error("Erreur utilisateur localStorage :", error);
+              this.user = null;
+            }
+
+            return token;
+          },
+
+          // Load clients
+          async loadClients() {
+            const token = this.checkAuthentication();
+
+            if (!token) {
+              this.loading = false;
+              return;
+            }
+
+            this.loading = true;
+            this.error = "";
+            this.apiConnected = false;
+
+            try {
+              const response = await fetch("/api/clients", {
+                method: "GET",
+                headers: {
+                  Accept: "application/json",
+                  Authorization: `Bearer ${token}`,
+                },
+              });
+
+              if (response.status === 401) {
+                this.logout();
+                return;
+              }
+
+              if (response.status === 403) {
+                throw new Error(
+                  "Accès refusé. Vous ne disposez pas des autorisations nécessaires.",
+                );
+              }
+
+              if (!response.ok) {
+                throw new Error(`Erreur serveur : HTTP ${response.status}`);
+              }
+
+              const data = await response.json();
+
+              if (!Array.isArray(data)) {
+                throw new Error(
+                  "La réponse de l’API ne contient pas une liste de clients.",
+                );
+              }
+
+              this.clients = data;
+              this.apiConnected = true;
+            } catch (error) {
+              console.error("Erreur API clients :", error);
+              this.error =
+                error.message ||
+                "Une erreur est survenue lors du chargement des clients.";
+            } finally {
+              this.loading = false;
+              this.refreshIcons();
+            }
+          },
+
+          // Refresh Lucide icons after Alpine rendering
+          refreshIcons() {
+            this.$nextTick(() => lucide.createIcons());
+          },
+
+          // Logout
+          logout() {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "/auth/login";
+          },
         };
-    }
-</script>
-</body>
+      }
+    </script>
+  </body>
 </html>

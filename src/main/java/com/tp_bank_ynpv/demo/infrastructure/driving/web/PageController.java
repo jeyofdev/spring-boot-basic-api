@@ -123,5 +123,20 @@ public class PageController {
         return "accounts/add";
     }
 
+    @GetMapping("/stock-quotes")
+    public String stockQuoteList() {
+        return "stock-quotes/index";
+    }
+
+    @GetMapping("/stock-quotes/new")
+    public String addStockQuote() {
+        return "stock-quotes/add";
+    }
+
+    @GetMapping("/stock-quotes/{id}/edit")
+    public String editStockQuote(@PathVariable String id) {
+        return "stock-quotes/edit";
+    }
+
     
 }

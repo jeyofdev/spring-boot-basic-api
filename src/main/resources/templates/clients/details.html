@@ -1,351 +1,362 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/head :: head('client')}"></head>
 
-<head th:replace="~{fragments/head :: head('client')}"></head>
+  <body class="min-h-screen bg-slate-50 text-slate-800">
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside th:replace="~{fragments/aside :: aside('client')}"></aside>
 
-<body class="min-h-screen bg-slate-50 text-slate-800">
-
-<div class="flex min-h-screen">
-
-    <!-- Sidebar -->
-    <aside th:replace="~{fragments/aside :: aside('client')}"></aside>
-
-    <!-- Main -->
-    <main class="min-w-0 flex-1">
-
+      <!-- Main -->
+      <main class="min-w-0 flex-1">
         <!-- Header -->
         <header th:replace="~{fragments/header :: header('client')}"></header>
 
         <div class="mx-auto max-w-7xl space-y-8 p-6 md:p-10">
+          <!-- Breadcrumb -->
+          <a
+            href="/clients"
+            class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600"
+          >
+            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+            Retour à la liste des clients
+          </a>
 
-            <!-- Breadcrumb -->
-            <a href="/clients"
-               class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600">
-                <i data-lucide="arrow-left" class="h-4 w-4"></i>
-                Retour à la liste des clients
-            </a>
+          <!-- Title -->
+          <section
+            class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center"
+          >
+            <div>
+              <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+                Fiche client
+              </h2>
+              <p class="mt-1 text-sm text-slate-500">
+                Consultez les informations personnelles de votre client.
+              </p>
+            </div>
 
-            <!-- Title -->
-            <section class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+            <div class="flex flex-wrap items-center gap-3">
+              <span
+                class="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700"
+              >
+                <i data-lucide="check-circle" class="mr-1 inline h-4 w-4"></i>
+                Client enregistré
+              </span>
+            </div>
+          </section>
+
+          <!-- Profile -->
+          <section
+            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+          >
+            <!-- Profile header -->
+            <div
+              class="bg-gradient-to-r from-blue-600 to-blue-800 p-8 text-white"
+            >
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+                <div
+                  id="clientInitial"
+                  class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 text-3xl font-bold"
+                >
+                  ?
+                </div>
 
                 <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-slate-900">
-                        Fiche client
-                    </h2>
-                    <p class="mt-1 text-sm text-slate-500">
-                        Consultez les informations personnelles de votre client.
-                    </p>
+                  <p class="text-sm text-blue-100">Client TP Bank</p>
+
+                  <h3 id="clientName" class="mt-1 text-2xl font-bold">
+                    Chargement...
+                  </h3>
+
+                  <p class="mt-2 text-sm text-blue-100">
+                    Référence client :
+                    <span id="clientReference" class="font-mono font-semibold"
+                      >-</span
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Personal information -->
+            <div class="p-6 md:p-8">
+              <div class="flex justify-between items-center">
+                <div class="mb-7">
+                  <h3 class="text-lg font-bold text-slate-900">
+                    Informations personnelles
+                  </h3>
+                  <p class="mt-1 text-sm text-slate-500">
+                    Informations générales du client.
+                  </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3">
+                <a
+                  id="editClientLink"
+                  href="#"
+                  class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                >
+                  <i data-lucide="pencil" class="h-4 w-4"></i>
+                  Modifier le client
+                </a>
+              </div>
 
-                    <span class="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">
-                        <i data-lucide="check-circle" class="mr-1 inline h-4 w-4"></i>
-                        Client enregistré
-                    </span>
+              <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- ID -->
+                <div class="rounded-xl border border-slate-200 p-5">
+                  <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600"
+                  >
+                    <i data-lucide="fingerprint" class="h-5 w-5"></i>
+                  </div>
 
+                  <p
+                    class="text-xs font-semibold uppercase tracking-wider text-slate-400"
+                  >
+                    Identifiant
+                  </p>
 
+                  <p
+                    id="clientMaskedId"
+                    class="mt-2 break-all font-mono text-lg font-semibold text-slate-900"
+                  >
+                    Chargement...
+                  </p>
                 </div>
 
-            </section>
+                <!-- First name -->
+                <div class="rounded-xl border border-slate-200 p-5">
+                  <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-violet-600"
+                  >
+                    <i data-lucide="user" class="h-5 w-5"></i>
+                  </div>
 
-            <!-- Profile -->
-            <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <p
+                    class="text-xs font-semibold uppercase tracking-wider text-slate-400"
+                  >
+                    Prénom
+                  </p>
 
-                <!-- Profile header -->
-                <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-8 text-white">
-
-                    <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
-
-                        <div id="clientInitial"
-                             class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 text-3xl font-bold">
-                            ?
-                        </div>
-
-                        <div>
-                            <p class="text-sm text-blue-100">Client TP Bank</p>
-
-                            <h3 id="clientName" class="mt-1 text-2xl font-bold">
-                                Chargement...
-                            </h3>
-
-                            <p class="mt-2 text-sm text-blue-100">
-                                Référence client :
-                                <span id="clientReference" class="font-mono font-semibold">-</span>
-                            </p>
-                        </div>
-
-                    </div>
+                  <p
+                    id="clientFirstName"
+                    class="mt-2 text-lg font-semibold text-slate-900"
+                  >
+                    Chargement...
+                  </p>
                 </div>
 
-                <!-- Personal information -->
-                <div class="p-6 md:p-8">
-                    <div class="flex justify-between items-center">
+                <!-- Last name -->
+                <div class="rounded-xl border border-slate-200 p-5">
+                  <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
+                  >
+                    <i data-lucide="user-round" class="h-5 w-5"></i>
+                  </div>
 
+                  <p
+                    class="text-xs font-semibold uppercase tracking-wider text-slate-400"
+                  >
+                    Nom
+                  </p>
 
-                        <div class="mb-7">
-                            <h3 class="text-lg font-bold text-slate-900">
-                                Informations personnelles
-                            </h3>
-                            <p class="mt-1 text-sm text-slate-500">
-                                Informations générales du client.
-                            </p>
-                        </div>
-
-                        <a id="editClientLink"
-                           href="#"
-                           class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
-
-                            <i data-lucide="pencil" class="h-4 w-4"></i>
-                            Modifier le client
-
-                        </a>
-                    </div>
-
-                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-                        <!-- ID -->
-                        <div class="rounded-xl border border-slate-200 p-5">
-
-                            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                                <i data-lucide="fingerprint" class="h-5 w-5"></i>
-                            </div>
-
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                Identifiant
-                            </p>
-
-                            <p id="clientMaskedId"
-                               class="mt-2 break-all font-mono text-lg font-semibold text-slate-900">
-                                Chargement...
-                            </p>
-
-                        </div>
-
-                        <!-- First name -->
-                        <div class="rounded-xl border border-slate-200 p-5">
-
-                            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
-                                <i data-lucide="user" class="h-5 w-5"></i>
-                            </div>
-
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                Prénom
-                            </p>
-
-                            <p id="clientFirstName"
-                               class="mt-2 text-lg font-semibold text-slate-900">
-                                Chargement...
-                            </p>
-
-                        </div>
-
-                        <!-- Last name -->
-                        <div class="rounded-xl border border-slate-200 p-5">
-
-                            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-                                <i data-lucide="user-round" class="h-5 w-5"></i>
-                            </div>
-
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                Nom
-                            </p>
-
-                            <p id="clientLastName"
-                               class="mt-2 text-lg font-semibold text-slate-900">
-                                Chargement...
-                            </p>
-
-                        </div>
-
-                    </div>
+                  <p
+                    id="clientLastName"
+                    class="mt-2 text-lg font-semibold text-slate-900"
+                  >
+                    Chargement...
+                  </p>
                 </div>
-            </section>
+              </div>
+            </div>
+          </section>
 
-            <!-- Accounts -->
-            <section id="accounts"
-                     class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- Accounts -->
+          <section
+            id="accounts"
+            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+          >
+            <!-- Section header -->
+            <div
+              class="flex flex-col justify-between gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-center"
+            >
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">
+                  Comptes bancaires
+                </h3>
+                <p class="mt-1 text-sm text-slate-500">
+                  Comptes associés à ce client.
+                </p>
+              </div>
 
-                <!-- Section header -->
-                <div class="flex flex-col justify-between gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-center">
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  id="addAccountLink"
+                  href="#"
+                  class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                >
+                  <i data-lucide="plus" class="h-4 w-4"></i>
+                  Ajouter un compte
+                </a>
 
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-900">
-                            Comptes bancaires
-                        </h3>
-                        <p class="mt-1 text-sm text-slate-500">
-                            Comptes associés à ce client.
-                        </p>
-                    </div>
+                <span
+                  id="accountsCount"
+                  class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700"
+                >
+                  0 compte(s)
+                </span>
+              </div>
+            </div>
 
-                    <div class="flex flex-wrap items-center gap-3">
+            <!-- Accounts table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead
+                  class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500"
+                >
+                  <tr>
+                    <th class="px-6 py-4 font-semibold">Identifiant</th>
+                    <th class="px-6 py-4 font-semibold">Nom</th>
+                    <th class="px-6 py-4 font-semibold">Type</th>
+                    <th class="px-6 py-4 font-semibold">Solde</th>
+                    <th class="px-6 py-4 text-right font-semibold">Actions</th>
+                  </tr>
+                </thead>
 
-                        <a id="addAccountLink"
-                           href="#"
-                           class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+                <tbody id="accountsTableBody" class="divide-y divide-slate-100">
+                  <tr>
+                    <td
+                      colspan="5"
+                      class="px-6 py-14 text-center text-slate-400"
+                    >
+                      Chargement des comptes...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
-                            <i data-lucide="plus" class="h-4 w-4"></i>
-                            Ajouter un compte
-
-                        </a>
-
-                        <span id="accountsCount"
-                              class="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-                            0 compte(s)
-                        </span>
-
-                    </div>
-                </div>
-
-                <!-- Accounts table -->
-                <div class="overflow-x-auto">
-
-                    <table class="w-full text-left text-sm">
-
-                        <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                        <tr>
-                            <th class="px-6 py-4 font-semibold">Identifiant</th>
-                            <th class="px-6 py-4 font-semibold">Nom</th>
-                            <th class="px-6 py-4 font-semibold">Type</th>
-                            <th class="px-6 py-4 font-semibold">Solde</th>
-                            <th class="px-6 py-4 text-right font-semibold">Actions</th>
-                        </tr>
-                        </thead>
-
-                        <tbody id="accountsTableBody" class="divide-y divide-slate-100">
-                        <tr>
-                            <td colspan="5" class="px-6 py-14 text-center text-slate-400">
-                                Chargement des comptes...
-                            </td>
-                        </tr>
-                        </tbody>
-
-                    </table>
-
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="border-t border-slate-200 pt-6 text-center text-xs text-slate-400">
-                TP Bank · Application de gestion bancaire
-            </footer>
-
+          <!-- Footer -->
+          <footer
+            class="border-t border-slate-200 pt-6 text-center text-xs text-slate-400"
+          >
+            TP Bank · Application de gestion bancaire
+          </footer>
         </div>
-    </main>
-</div>
+      </main>
+    </div>
 
-<!-- Modal de confirmation de suppression -->
-<div id="deleteAccountModal"
-     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-
-    <div id="deleteAccountModalContent"
-         class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-
+    <!-- Modal de confirmation de suppression -->
+    <div
+      id="deleteAccountModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"
+    >
+      <div
+        id="deleteAccountModalContent"
+        class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+      >
         <!-- Modal content -->
         <div class="p-6">
-
-            <div class="flex items-start gap-4">
-
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
-                    <i data-lucide="trash-2" class="h-6 w-6"></i>
-                </div>
-
-                <div class="min-w-0">
-                    <h3 class="text-lg font-bold text-slate-900">
-                        Supprimer ce compte ?
-                    </h3>
-
-                    <p class="mt-2 text-sm leading-6 text-slate-500">
-                        Vous êtes sur le point de supprimer définitivement ce compte bancaire.
-                        Cette action est irréversible.
-                    </p>
-                </div>
-
+          <div class="flex items-start gap-4">
+            <div
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"
+            >
+              <i data-lucide="trash-2" class="h-6 w-6"></i>
             </div>
 
-            <!-- Account reference -->
-            <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="min-w-0">
+              <h3 class="text-lg font-bold text-slate-900">
+                Supprimer ce compte ?
+              </h3>
 
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                    Compte concerné
-                </p>
-
-                <p id="deleteAccountName"
-                   class="mt-2 font-semibold text-slate-900">
-                    -
-                </p>
-
-                <p id="deleteAccountId"
-                   class="mt-1 break-all font-mono text-xs text-slate-500">
-                    -
-                </p>
-
+              <p class="mt-2 text-sm leading-6 text-slate-500">
+                Vous êtes sur le point de supprimer définitivement ce compte
+                bancaire. Cette action est irréversible.
+              </p>
             </div>
+          </div>
 
+          <!-- Account reference -->
+          <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-slate-400"
+            >
+              Compte concerné
+            </p>
+
+            <p id="deleteAccountName" class="mt-2 font-semibold text-slate-900">
+              -
+            </p>
+
+            <p
+              id="deleteAccountId"
+              class="mt-1 break-all font-mono text-xs text-slate-500"
+            >
+              -
+            </p>
+          </div>
         </div>
 
         <!-- Modal footer -->
-        <div class="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end">
+        <div
+          class="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end"
+        >
+          <button
+            id="cancelDeleteAccount"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+          >
+            Annuler
+          </button>
 
-            <button id="cancelDeleteAccount"
-                    type="button"
-                    class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
-                Annuler
-            </button>
-
-            <button id="confirmDeleteAccount"
-                    type="button"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50">
-
-                <i data-lucide="trash-2" class="h-4 w-4"></i>
-                <span>Confirmer la suppression</span>
-
-            </button>
-
+          <button
+            id="confirmDeleteAccount"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <i data-lucide="trash-2" class="h-4 w-4"></i>
+            <span>Confirmer la suppression</span>
+          </button>
         </div>
-
+      </div>
     </div>
 
-</div>
+    <!-- Scripts -->
+    <th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
 
-<!-- Scripts -->
-<th:block th:replace="~{fragments/scripts :: lucide}"></th:block>
-
-<script>
-
-    /* =====================================================
+    <script>
+      /* =====================================================
        AUTHENTIFICATION
     ===================================================== */
 
-    const token = localStorage.getItem("token");
+      const token = localStorage.getItem("token");
 
-    if (!token) {
+      if (!token) {
         window.location.replace("/auth/login");
-    }
+      }
 
-    /* Identifiant client depuis /clients/{id} */
-    const pathSegments = window.location.pathname.split("/").filter(Boolean);
-    const clientId = pathSegments[1];
+      /* Identifiant client depuis /clients/{id} */
+      const pathSegments = window.location.pathname.split("/").filter(Boolean);
+      const clientId = pathSegments[1];
 
-
-    /* =====================================================
+      /* =====================================================
        MODAL DE SUPPRESSION
     ===================================================== */
 
-    let selectedAccountId = null;
-    let isDeleting = false;
+      let selectedAccountId = null;
+      let isDeleting = false;
 
-    const deleteModal = document.querySelector("#deleteAccountModal");
-    const deleteAccountName = document.querySelector("#deleteAccountName");
-    const deleteAccountId = document.querySelector("#deleteAccountId");
+      const deleteModal = document.querySelector("#deleteAccountModal");
+      const deleteAccountName = document.querySelector("#deleteAccountName");
+      const deleteAccountId = document.querySelector("#deleteAccountId");
 
-    const cancelDeleteButton = document.querySelector("#cancelDeleteAccount");
-    const confirmDeleteButton = document.querySelector("#confirmDeleteAccount");
+      const cancelDeleteButton = document.querySelector("#cancelDeleteAccount");
+      const confirmDeleteButton = document.querySelector(
+        "#confirmDeleteAccount",
+      );
 
-
-    /* Ouverture de la modal */
-    function openDeleteModal(account) {
-
+      /* Ouverture de la modal */
+      function openDeleteModal(account) {
         selectedAccountId = account.id;
 
         deleteAccountName.textContent = account.name || "Compte bancaire";
@@ -364,12 +375,10 @@
         document.body.classList.add("overflow-hidden");
 
         refreshIcons();
-    }
+      }
 
-
-    /* Fermeture de la modal */
-    function closeDeleteModal() {
-
+      /* Fermeture de la modal */
+      function closeDeleteModal() {
         if (isDeleting) return;
 
         deleteModal.classList.add("hidden");
@@ -387,129 +396,105 @@
     `;
 
         refreshIcons();
-    }
+      }
 
+      /* Bouton Annuler */
+      cancelDeleteButton.addEventListener("click", closeDeleteModal);
 
-    /* Bouton Annuler */
-    cancelDeleteButton.addEventListener("click", closeDeleteModal);
-
-
-    /* Fermeture au clic extérieur */
-    deleteModal.addEventListener("click", (event) => {
-
+      /* Fermeture au clic extérieur */
+      deleteModal.addEventListener("click", (event) => {
         if (event.target === deleteModal) {
-            closeDeleteModal();
+          closeDeleteModal();
         }
+      });
 
-    });
-
-
-    /* Fermeture avec Échap */
-    document.addEventListener("keydown", (event) => {
-
+      /* Fermeture avec Échap */
+      document.addEventListener("keydown", (event) => {
         if (
-            event.key === "Escape" &&
-            !deleteModal.classList.contains("hidden")
+          event.key === "Escape" &&
+          !deleteModal.classList.contains("hidden")
         ) {
-            closeDeleteModal();
+          closeDeleteModal();
         }
+      });
 
-    });
-
-
-    /* =====================================================
+      /* =====================================================
        GESTION AUTHENTIFICATION
     ===================================================== */
 
-    function handleUnauthorized() {
-
+      function handleUnauthorized() {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
 
         window.location.replace("/auth/login");
-    }
+      }
 
-
-    /* =====================================================
+      /* =====================================================
        API
     ===================================================== */
 
-    async function apiFetch(url) {
-
+      async function apiFetch(url) {
         const response = await fetch(url, {
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`,
-                "Content-Type": "application/json"
-            }
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         });
 
         if (response.status === 401 || response.status === 403) {
+          handleUnauthorized();
 
-            handleUnauthorized();
-
-            throw new Error("Session expirée.");
+          throw new Error("Session expirée.");
         }
 
         if (!response.ok) {
-            throw new Error(`Erreur API : ${response.status}`);
+          throw new Error(`Erreur API : ${response.status}`);
         }
 
         return response.json();
-    }
+      }
 
+      /* Récupération du client */
+      async function fetchClient(clientId) {
+        return apiFetch(`/api/clients/${encodeURIComponent(clientId)}`);
+      }
 
-    /* Récupération du client */
-    async function fetchClient(clientId) {
-
+      /* Récupération des comptes */
+      async function fetchAccounts(clientId) {
         return apiFetch(
-            `/api/clients/${encodeURIComponent(clientId)}`
+          `/api/clients/${encodeURIComponent(clientId)}/accounts`,
         );
-    }
+      }
 
-
-    /* Récupération des comptes */
-    async function fetchAccounts(clientId) {
-
-        return apiFetch(
-            `/api/clients/${encodeURIComponent(clientId)}/accounts`
-        );
-    }
-
-
-    /* =====================================================
+      /* =====================================================
        AFFICHAGE CLIENT
     ===================================================== */
 
-    function renderClient(client) {
-
-        const {id, firstName, lastName} = client;
+      function renderClient(client) {
+        const { id, firstName, lastName } = client;
 
         document.querySelector("#clientInitial").textContent =
-            firstName?.charAt(0).toUpperCase() || "?";
+          firstName?.charAt(0).toUpperCase() || "?";
 
         document.querySelector("#clientName").textContent =
-            `${firstName} ${lastName}`;
+          `${firstName} ${lastName}`;
 
         document.querySelector("#clientReference").textContent = id;
 
         document.querySelector("#clientMaskedId").textContent =
-            "*".repeat(10) + id.slice(-4);
+          "*".repeat(10) + id.slice(-4);
 
-        document.querySelector("#clientFirstName").textContent =
-            firstName;
+        document.querySelector("#clientFirstName").textContent = firstName;
 
-        document.querySelector("#clientLastName").textContent =
-            lastName;
-    }
+        document.querySelector("#clientLastName").textContent = lastName;
+      }
 
-
-    /* =====================================================
+      /* =====================================================
        GESTION DES ERREURS ET ÉTATS VIDES
     ===================================================== */
 
-    function renderAccountsError(message) {
-
+      function renderAccountsError(message) {
         const tbody = document.querySelector("#accountsTableBody");
 
         tbody.replaceChildren();
@@ -523,11 +508,9 @@
 
         row.appendChild(cell);
         tbody.appendChild(row);
-    }
+      }
 
-
-    function renderEmptyAccounts() {
-
+      function renderEmptyAccounts() {
         const tbody = document.querySelector("#accountsTableBody");
 
         tbody.replaceChildren();
@@ -541,133 +524,116 @@
 
         row.appendChild(cell);
         tbody.appendChild(row);
-    }
+      }
 
-
-    /* =====================================================
+      /* =====================================================
        CRÉATION CELLULE
     ===================================================== */
 
-    function createCell(value, className = "") {
-
+      function createCell(value, className = "") {
         const cell = document.createElement("td");
 
         cell.className = className;
         cell.textContent = value ?? "-";
 
         return cell;
-    }
+      }
 
-
-    /* =====================================================
+      /* =====================================================
        LUCIDE
     ===================================================== */
 
-    function refreshIcons() {
-
+      function refreshIcons() {
         if (window.lucide) {
-            window.lucide.createIcons();
+          window.lucide.createIcons();
         }
-    }
+      }
 
-
-    /* =====================================================
+      /* =====================================================
        AFFICHAGE DES COMPTES
     ===================================================== */
 
-    function renderAccounts(accounts) {
-
+      function renderAccounts(accounts) {
         const tbody = document.querySelector("#accountsTableBody");
 
         document.querySelector("#accountsCount").textContent =
-            `${accounts.length} compte(s)`;
+          `${accounts.length} compte(s)`;
 
         tbody.replaceChildren();
 
         if (accounts.length === 0) {
+          renderEmptyAccounts();
 
-            renderEmptyAccounts();
-
-            return;
+          return;
         }
 
-        accounts.forEach(account => {
+        accounts.forEach((account) => {
+          const row = document.createElement("tr");
 
-            const row = document.createElement("tr");
+          row.className = "transition hover:bg-slate-50";
 
-            row.className = "transition hover:bg-slate-50";
+          const balance = Number(account.balance);
 
-            const balance = Number(account.balance);
+          row.append(
+            createCell(
+              account.id,
+              "whitespace-nowrap px-6 py-4 font-mono text-xs text-slate-500",
+            ),
 
-            row.append(
-                createCell(
-                    account.id,
-                    "whitespace-nowrap px-6 py-4 font-mono text-xs text-slate-500"
-                ),
+            createCell(
+              account.name,
+              "whitespace-nowrap px-6 py-4 font-medium text-slate-900",
+            ),
 
-                createCell(
-                    account.name,
-                    "whitespace-nowrap px-6 py-4 font-medium text-slate-900"
-                ),
+            createCell(
+              account.type,
+              "whitespace-nowrap px-6 py-4 text-slate-600",
+            ),
 
-                createCell(
-                    account.type,
-                    "whitespace-nowrap px-6 py-4 text-slate-600"
-                ),
+            createCell(
+              Number.isFinite(balance) ? `${balance.toFixed(2)} €` : "-",
+              "whitespace-nowrap px-6 py-4 font-semibold text-slate-900",
+            ),
+          );
 
-                createCell(
-                    Number.isFinite(balance)
-                        ? `${balance.toFixed(2)} €`
-                        : "-",
-                    "whitespace-nowrap px-6 py-4 font-semibold text-slate-900"
-                )
-            );
+          /* Actions */
+          const actionsCell = document.createElement("td");
 
+          actionsCell.className = "px-6 py-4 text-right";
 
-            /* Actions */
-            const actionsCell = document.createElement("td");
+          const deleteButton = document.createElement("button");
 
-            actionsCell.className = "px-6 py-4 text-right";
+          deleteButton.type = "button";
 
-            const deleteButton = document.createElement("button");
+          deleteButton.className =
+            "inline-flex items-center justify-center rounded-lg p-2 text-red-500 transition hover:bg-red-50 hover:text-red-700";
 
-            deleteButton.type = "button";
+          deleteButton.title = "Supprimer le compte";
 
-            deleteButton.className =
-                "inline-flex items-center justify-center rounded-lg p-2 text-red-500 transition hover:bg-red-50 hover:text-red-700";
+          deleteButton.setAttribute("aria-label", "Supprimer le compte");
 
-            deleteButton.title = "Supprimer le compte";
+          deleteButton.innerHTML =
+            '<i data-lucide="trash-2" class="h-4 w-4"></i>';
 
-            deleteButton.setAttribute(
-                "aria-label",
-                "Supprimer le compte"
-            );
+          deleteButton.addEventListener("click", () => {
+            openDeleteModal(account);
+          });
 
-            deleteButton.innerHTML =
-                '<i data-lucide="trash-2" class="h-4 w-4"></i>';
+          actionsCell.appendChild(deleteButton);
 
-            deleteButton.addEventListener("click", () => {
-                openDeleteModal(account);
-            });
+          row.appendChild(actionsCell);
 
-            actionsCell.appendChild(deleteButton);
-
-            row.appendChild(actionsCell);
-
-            tbody.appendChild(row);
-
+          tbody.appendChild(row);
         });
 
         refreshIcons();
-    }
+      }
 
-
-    /* =====================================================
+      /* =====================================================
        CONFIRMATION ET SUPPRESSION
     ===================================================== */
 
-    confirmDeleteButton.addEventListener("click", async () => {
-
+      confirmDeleteButton.addEventListener("click", async () => {
         if (!selectedAccountId || isDeleting) return;
 
         isDeleting = true;
@@ -682,188 +648,158 @@
         refreshIcons();
 
         try {
+          const response = await fetch(
+            `/api/clients/${encodeURIComponent(clientId)}/accounts/${encodeURIComponent(selectedAccountId)}`,
+            {
+              method: "DELETE",
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            },
+          );
 
-            const response = await fetch(
-                `/api/clients/${encodeURIComponent(clientId)}/accounts/${encodeURIComponent(selectedAccountId)}`,
-                {
-                    method: "DELETE",
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
-                }
-            );
+          if (response.status === 401 || response.status === 403) {
+            handleUnauthorized();
 
-            if (response.status === 401 || response.status === 403) {
+            return;
+          }
 
-                handleUnauthorized();
+          if (!response.ok) {
+            let message = "Erreur lors de la suppression du compte.";
 
-                return;
+            try {
+              const error = await response.json();
+
+              message = error.message || message;
+            } catch {
+              // Réponse sans JSON
             }
 
-            if (!response.ok) {
+            throw new Error(message);
+          }
 
-                let message = "Erreur lors de la suppression du compte.";
+          /*
+           * La suppression est terminée.
+           * On ferme la modal avant de recharger les comptes.
+           */
+          deleteModal.classList.add("hidden");
+          deleteModal.classList.remove("flex");
 
-                try {
+          document.body.classList.remove("overflow-hidden");
 
-                    const error = await response.json();
+          selectedAccountId = null;
 
-                    message = error.message || message;
+          isDeleting = false;
 
-                } catch {
-                    // Réponse sans JSON
-                }
+          confirmDeleteButton.disabled = false;
 
-                throw new Error(message);
-            }
-
-            /*
-             * La suppression est terminée.
-             * On ferme la modal avant de recharger les comptes.
-             */
-            deleteModal.classList.add("hidden");
-            deleteModal.classList.remove("flex");
-
-            document.body.classList.remove("overflow-hidden");
-
-            selectedAccountId = null;
-
-            isDeleting = false;
-
-            confirmDeleteButton.disabled = false;
-
-            confirmDeleteButton.innerHTML = `
+          confirmDeleteButton.innerHTML = `
             <i data-lucide="trash-2" class="h-4 w-4"></i>
             <span>Confirmer la suppression</span>
         `;
 
-            /* Actualisation du tableau */
-            try {
+          /* Actualisation du tableau */
+          try {
+            await loadAccounts();
+          } catch (error) {
+            console.error("Erreur actualisation des comptes :", error);
 
-                await loadAccounts();
-
-            } catch (error) {
-
-                console.error("Erreur actualisation des comptes :", error);
-
-                renderAccountsError(
-                    "Le compte a été supprimé, mais impossible d'actualiser la liste."
-                );
-            }
-
+            renderAccountsError(
+              "Le compte a été supprimé, mais impossible d'actualiser la liste.",
+            );
+          }
         } catch (error) {
+          console.error("Erreur suppression :", error);
 
-            console.error("Erreur suppression :", error);
+          isDeleting = false;
 
-            isDeleting = false;
+          confirmDeleteButton.disabled = false;
 
-            confirmDeleteButton.disabled = false;
-
-            confirmDeleteButton.innerHTML = `
+          confirmDeleteButton.innerHTML = `
             <i data-lucide="trash-2" class="h-4 w-4"></i>
             <span>Réessayer</span>
         `;
 
-            refreshIcons();
+          refreshIcons();
 
-            alert(error.message);
+          alert(error.message);
         }
+      });
 
-    });
-
-
-    /* =====================================================
+      /* =====================================================
        RECHARGEMENT DES COMPTES
     ===================================================== */
 
-    async function loadAccounts() {
-
+      async function loadAccounts() {
         const accounts = await fetchAccounts(clientId);
 
         renderAccounts(accounts);
-    }
+      }
 
-
-    /* =====================================================
+      /* =====================================================
        INITIALISATION
     ===================================================== */
 
-    async function initClientDetails() {
-
+      async function initClientDetails() {
         if (!clientId) {
+          window.location.replace("/clients");
 
-            window.location.replace("/clients");
-
-            return;
+          return;
         }
 
         /* Lien dynamique vers la modification du client */
         document.querySelector("#editClientLink").href =
-            `/clients/${encodeURIComponent(clientId)}/edit`;
+          `/clients/${encodeURIComponent(clientId)}/edit`;
 
         /* Lien dynamique vers la création de compte */
         document.querySelector("#addAccountLink").href =
-            `/clients/${encodeURIComponent(clientId)}/accounts/new`;
+          `/clients/${encodeURIComponent(clientId)}/accounts/new`;
 
         try {
+          const [client, accounts] = await Promise.all([
+            fetchClient(clientId),
 
-            const [client, accounts] = await Promise.all([
+            fetchAccounts(clientId),
+          ]);
 
-                fetchClient(clientId),
+          renderClient(client);
 
-                fetchAccounts(clientId)
-
-            ]);
-
-            renderClient(client);
-
-            renderAccounts(accounts);
-
+          renderAccounts(accounts);
         } catch (error) {
+          console.error("Erreur :", error);
 
-            console.error("Erreur :", error);
+          if (error.message === "Session expirée.") {
+            return;
+          }
 
-            if (error.message === "Session expirée.") {
-                return;
-            }
+          renderAccountsError("Impossible de charger les données.");
 
-            renderAccountsError(
-                "Impossible de charger les données."
-            );
+          document.querySelector("#clientName").textContent =
+            "Client introuvable";
 
-            document.querySelector("#clientName").textContent =
-                "Client introuvable";
+          document.querySelector("#clientInitial").textContent = "?";
 
-            document.querySelector("#clientInitial").textContent = "?";
+          document.querySelector("#clientReference").textContent = "-";
 
-            document.querySelector("#clientReference").textContent = "-";
+          document.querySelector("#clientMaskedId").textContent = "-";
 
-            document.querySelector("#clientMaskedId").textContent = "-";
+          document.querySelector("#clientFirstName").textContent = "-";
 
-            document.querySelector("#clientFirstName").textContent = "-";
-
-            document.querySelector("#clientLastName").textContent = "-";
-
+          document.querySelector("#clientLastName").textContent = "-";
         }
+      }
 
-    }
-
-
-    /* =====================================================
+      /* =====================================================
        DÉMARRAGE
     ===================================================== */
 
-    document.addEventListener("DOMContentLoaded", () => {
-
+      document.addEventListener("DOMContentLoaded", () => {
         refreshIcons();
 
         if (token) {
-            initClientDetails();
+          initClientDetails();
         }
-
-    });
-
-</script>
-
-</body>
+      });
+    </script>
+  </body>
 </html>

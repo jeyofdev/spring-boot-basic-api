@@ -1,77 +1,103 @@
-<aside th:fragment="aside(activePage)" class="w-64 shrink-0 bg-slate-900 text-slate-300 flex flex-col">
-    <!-- Logo -->
-    <div class="h-20 flex items-center gap-3 px-6 border-b border-slate-800">
-      <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center">
-        <i data-lucide="landmark" class="w-6 h-6 text-white"></i>
+<aside
+  th:fragment="aside(activePage)"
+  class="w-64 shrink-0 bg-slate-900 text-slate-300 flex flex-col"
+>
+  <!-- Logo -->
+  <div class="h-20 flex items-center gap-3 px-6 border-b border-slate-800">
+    <div
+      class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center"
+    >
+      <i data-lucide="landmark" class="w-6 h-6 text-white"></i>
+    </div>
+
+    <div>
+      <h1 class="text-xl font-bold text-white">TP Bank</h1>
+      <p class="text-xs text-slate-400">Administration</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 px-4 py-6 space-y-2">
+    <p
+      class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+    >
+      Menu principal
+    </p>
+
+    <a
+      href="/dashboard"
+      th:classappend="${activePage == 'dashboard'} ? ' bg-blue-600 text-white shadow-lg shadow-blue-900/20' : ' hover:bg-slate-800 hover:text-white'"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl transition"
+    >
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span class="font-medium">Tableau de bord</span>
+    </a>
+
+    <a
+      href="/clients"
+      th:classappend="${activePage == 'client'} ? ' bg-blue-600 text-white shadow-lg shadow-blue-900/20' : ' hover:bg-slate-800 hover:text-white'"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl transition"
+    >
+      <i data-lucide="users" class="w-5 h-5"></i>
+      <span class="font-medium">Clients</span>
+    </a>
+
+    <a
+      href="/accounts"
+      th:classappend="${activePage == 'account'} ? ' bg-blue-600 text-white shadow-lg shadow-blue-900/20' : ' hover:bg-slate-800 hover:text-white'"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl transition"
+    >
+      <i data-lucide="wallet" class="w-5 h-5"></i>
+      <span class="font-medium">Comptes bancaires</span>
+    </a>
+
+    <a
+      href="/stock-quotes"
+      th:classappend="${activePage == 'stock-quotes'} ? ' bg-blue-600 text-white shadow-lg shadow-blue-900/20' : ' hover:bg-slate-800 hover:text-white'"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl transition"
+    >
+      <i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i>
+      <span class="font-medium">Stock Quotes</span>
+    </a>
+  </nav>
+
+  <!-- Sidebar footer -->
+  <div class="p-5 border-t border-slate-800">
+    <div class="flex items-center gap-3 mb-4">
+      <div
+        class="w-9 h-9 rounded-full bg-slate-700 flex items-center justify-center"
+      >
+        <i data-lucide="user-round" class="w-5 h-5 text-slate-300"></i>
       </div>
 
-      <div>
-        <h1 class="text-xl font-bold text-white">TP Bank</h1>
-        <p class="text-xs text-slate-400">Administration</p>
+      <div class="min-w-0">
+        <p
+          class="text-sm font-medium text-white truncate"
+          x-text="user?.email || 'Administrateur'"
+        >
+          Administrateur
+        </p>
+
+        <p class="text-xs text-slate-500">Administrateur</p>
       </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="flex-1 px-4 py-6 space-y-2">
-      <p class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-        Menu principal
+    <div class="mb-4 px-3 py-3 rounded-lg bg-slate-800">
+      <p class="text-xs font-semibold text-slate-400 uppercase">
+        Application bancaire
       </p>
 
-      <a href="/dashboard"
-         th:classappend="${activePage == 'dashboard'} ? ' bg-blue-600 text-white shadow-lg shadow-blue-900/20' : ' hover:bg-slate-800 hover:text-white'"
-         class="flex items-center gap-3 px-4 py-3 rounded-xl transition">
-
-        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-        <span class="font-medium">Tableau de bord</span>
-      </a>
-
-      <a href="/clients"
-         th:classappend="${activePage == 'client'} ? ' bg-blue-600 text-white shadow-lg shadow-blue-900/20' : ' hover:bg-slate-800 hover:text-white'"
-         class="flex items-center gap-3 px-4 py-3 rounded-xl transition">
-
-        <i data-lucide="users" class="w-5 h-5"></i>
-        <span class="font-medium">Clients</span>
-      </a>
-
-      <a href="/accounts"
-         th:classappend="${activePage == 'account'} ? ' bg-blue-600 text-white shadow-lg shadow-blue-900/20' : ' hover:bg-slate-800 hover:text-white'"
-         class="flex items-center gap-3 px-4 py-3 rounded-xl transition">
-
-        <i data-lucide="wallet" class="w-5 h-5"></i>
-        <span class="font-medium">Comptes bancaires</span>
-      </a>
-    </nav>
-
-    <!-- Sidebar footer -->
-    <div class="p-5 border-t border-slate-800">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-9 h-9 rounded-full bg-slate-700 flex items-center justify-center">
-            <i data-lucide="user-round" class="w-5 h-5 text-slate-300"></i>
-          </div>
-
-          <div class="min-w-0">
-            <p class="text-sm font-medium text-white truncate" x-text="user?.email || 'Administrateur'">
-              Administrateur
-            </p>
-
-            <p class="text-xs text-slate-500">Administrateur</p>
-          </div>
-        </div>
-
-        <div class="mb-4 px-3 py-3 rounded-lg bg-slate-800">
-          <p class="text-xs font-semibold text-slate-400 uppercase">
-            Application bancaire
-          </p>
-
-          <p class="text-xs text-slate-500 mt-1">
-            Projet Spring Boot
-          </p>
-        </div>
-
-        <!-- Logout -->
-        <button type="button" @click="logout()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-red-600 transition">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-          <span class="text-sm">Déconnexion</span>
-        </button>
+      <p class="text-xs text-slate-500 mt-1">Projet Spring Boot</p>
     </div>
+
+    <!-- Logout -->
+    <button
+      type="button"
+      @click="logout()"
+      class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-red-600 transition"
+    >
+      <i data-lucide="log-out" class="w-4 h-4"></i>
+      <span class="text-sm">Déconnexion</span>
+    </button>
+  </div>
 </aside>
