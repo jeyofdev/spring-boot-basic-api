@@ -1,4 +1,4 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository.user;
 
 import com.tp_bank_ynpv.demo.domain.model.User;
 import com.tp_bank_ynpv.demo.domain.port.UserRepository;

@@ -1,4 +1,4 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository.account;
 
 import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.AccountEntity;
 import org.springframework.data.jpa.repository.JpaRepository;

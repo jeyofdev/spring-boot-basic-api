@@ -1,8 +1,9 @@
-package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository;
+package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository.account;
 
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
 import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.AccountEntity;
+import com.tp_bank_ynpv.demo.infrastructure.driving.dto.account.AccountDTO;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
@@ -20,32 +21,30 @@ public class JpaAccountRepository implements AccountRepository {
 
     @Override
     public Account save(Account account) {
+        AccountEntity entity = AccountDTO.toEntity(account);
 
-        AccountEntity entity = toEntity(account);
-
-        return toDomain(repository.save(entity));
+        return AccountDTO.toDomain(repository.save(entity));
     }
 
     @Override
     public List<Account> findAll() {
         return repository.findAll()
                 .stream()
-                .map(this::toDomain)
+                .map(AccountDTO::toDomain)
                 .toList();
     }
 
     @Override
     public List<Account> findAllByClientId(String clientId) {
-
         return repository.findAllByClientId(clientId)
                 .stream()
-                .map(this::toDomain)
+                .map(AccountDTO::toDomain)
                 .toList();
     }
 
     @Override
     public boolean existsByClientId(String clientId) {
-        return false;
+        return repository.existsByClientId(clientId);
     }
 
     @Override
@@ -57,25 +56,5 @@ public class JpaAccountRepository implements AccountRepository {
                     return true;
                 })
                 .orElse(false);
-    }
-
-    private AccountEntity toEntity(Account account) {
-        return new AccountEntity(
-                account.id(),
-                account.clientId(),
-                account.balance(),
-                account.type(),
-                account.name()
-        );
-    }
-
-    private Account toDomain(AccountEntity entity) {
-        return new Account(
-                entity.getId(),
-                entity.getClientId(),
-                entity.getBalance(),
-                entity.getType(),
-                entity.getName()
-        );
     }
 }

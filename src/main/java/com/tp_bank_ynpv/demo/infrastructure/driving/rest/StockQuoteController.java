@@ -49,7 +49,7 @@ public class StockQuoteController {
                 request.changePercent()
         );
 
-        return toDTO(stockQuote);
+        return StockQuoteDTO.from(stockQuote);
     }
 
     @GetMapping
@@ -58,7 +58,7 @@ public class StockQuoteController {
     public List<StockQuoteDTO> findAll() {
         return listStockQuotes.run()
                 .stream()
-                .map(this::toDTO)
+                .map(StockQuoteDTO::from)
                 .toList();
     }
 
@@ -70,7 +70,7 @@ public class StockQuoteController {
         StockQuote stockQuote = findStockQuote.run(id)
                 .orElseThrow(() -> new StockQuoteNotFoundException(id));
 
-        return toDTO(stockQuote);
+        return StockQuoteDTO.from(stockQuote);
     }
 
     @PutMapping("/{id}")
@@ -94,7 +94,7 @@ public class StockQuoteController {
 
         updateStockQuote.run(id, stockQuote);
 
-        return toDTO(stockQuote);
+        return StockQuoteDTO.from(stockQuote);
     }
 
     @DeleteMapping("/{id}")
@@ -108,16 +108,5 @@ public class StockQuoteController {
         if (!deleted) {
             throw new StockQuoteNotFoundException(id);
         }
-    }
-
-    private StockQuoteDTO toDTO(StockQuote stockQuote) {
-        return new StockQuoteDTO(
-                stockQuote.id(),
-                stockQuote.symbol(),
-                stockQuote.company(),
-                stockQuote.price(),
-                stockQuote.currency(),
-                stockQuote.changePercent()
-        );
     }
 }
