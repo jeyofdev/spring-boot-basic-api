@@ -1,6 +1,6 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
-import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
+import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.usecase.client.*;
@@ -78,7 +78,7 @@ public class ClientController {
         boolean updated = updateClient.run(id, client);
 
         if (!updated) {
-            throw new ClientNotFoundException(id);
+            throw new EntityNotFoundException(id, "Client");
         }
     }
 
@@ -121,7 +121,7 @@ public class ClientController {
     @ApiResponse(responseCode = "404", description = "Client introuvable")
     public ClientDTO findById(@PathVariable String id) {
         Client client = findClient.run(id)
-                .orElseThrow(() -> new ClientNotFoundException(id));
+                .orElseThrow(() -> new EntityNotFoundException(id, "Client"));
 
         List<Account> accounts = listAccounts.run(client.id());
 

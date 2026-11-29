@@ -1,7 +1,7 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
 
-import com.tp_bank_ynpv.demo.domain.exception.StockQuoteNotFoundException;
+import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.StockQuote;
 import com.tp_bank_ynpv.demo.domain.usecase.stockQuote.*;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.stockQuote.SaveStockQuoteRequest;
@@ -68,7 +68,7 @@ public class StockQuoteController {
     @ApiResponse(responseCode = "404", description = "Cotation introuvable")
     public StockQuoteDTO findById(@PathVariable String id) {
         StockQuote stockQuote = findStockQuote.run(id)
-                .orElseThrow(() -> new StockQuoteNotFoundException(id));
+                .orElseThrow(() -> new EntityNotFoundException(id, "Cotation boursière"));
 
         return StockQuoteDTO.from(stockQuote);
     }
@@ -106,7 +106,7 @@ public class StockQuoteController {
         boolean deleted = deleteStockQuote.run(id);
 
         if (!deleted) {
-            throw new StockQuoteNotFoundException(id);
+            throw new EntityNotFoundException(id, "Cotation boursière");
         }
     }
 }

@@ -2,12 +2,11 @@ package com.tp_bank_ynpv.demo.domain.usecase.account;
 
 import com.github.f4b6a3.ulid.UlidCreator;
 import com.tp_bank_ynpv.demo.domain.exception.AccountAlreadyExistsException;
-import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
+import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 import com.tp_bank_ynpv.demo.domain.type.AccountTypeEnum;
-import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
@@ -31,7 +30,7 @@ public class SaveAccount {
             BigDecimal balance
     ) {
         if (!clientRepository.existsById(clientId)) {
-            throw new ClientNotFoundException(clientId);
+            throw new EntityNotFoundException(clientId, "Client");
         }
 
         if (accountRepository.existsByClientId(clientId)) {

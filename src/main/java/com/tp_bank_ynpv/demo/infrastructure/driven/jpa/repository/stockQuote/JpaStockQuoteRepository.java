@@ -1,6 +1,6 @@
 package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository.stockQuote;
 
-import com.tp_bank_ynpv.demo.domain.exception.StockQuoteNotFoundException;
+import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.StockQuote;
 import com.tp_bank_ynpv.demo.domain.port.StockQuoteRepository;
 import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.StockQuoteEntity;
@@ -45,7 +45,7 @@ public class JpaStockQuoteRepository implements StockQuoteRepository {
 
                     return StockQuoteDTO.toDomain(repository.save(updated));
                 })
-                .orElseThrow(() -> new StockQuoteNotFoundException(stockQuoteId));
+                .orElseThrow(() -> new EntityNotFoundException(stockQuoteId, "Cotation boursière"));
     }
 
     @Override

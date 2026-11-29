@@ -1,7 +1,6 @@
 package com.tp_bank_ynpv.demo.domain.usecase.account;
 
-import com.tp_bank_ynpv.demo.domain.exception.AccountNotFoundException;
-import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
+import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
 import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 
@@ -20,7 +19,7 @@ public class DeleteAccountByClient {
     public void run(String clientId, String accountId) {
 
         if (!clientRepository.existsById(clientId)) {
-            throw new ClientNotFoundException(clientId);
+            throw new EntityNotFoundException(clientId, "Client");
         }
 
         boolean deleted = accountRepository.deleteByIdAndClientId(
@@ -29,7 +28,7 @@ public class DeleteAccountByClient {
         );
 
         if (!deleted) {
-            throw new AccountNotFoundException(accountId);
+            throw new EntityNotFoundException(accountId, "Compte");
         }
     }
 }

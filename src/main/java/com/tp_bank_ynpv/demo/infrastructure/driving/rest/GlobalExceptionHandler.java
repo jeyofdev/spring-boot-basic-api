@@ -1,9 +1,8 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
 import com.tp_bank_ynpv.demo.domain.exception.AccountAlreadyExistsException;
-import com.tp_bank_ynpv.demo.domain.exception.AccountNotFoundException;
 import com.tp_bank_ynpv.demo.domain.exception.ClientAlreadyExistsException;
-import com.tp_bank_ynpv.demo.domain.exception.ClientNotFoundException;
+import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.error.ValidationErrorDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,13 +33,6 @@ public class GlobalExceptionHandler {
                 .orElse("Erreur de validation");
 
         return buildResponse(HttpStatus.BAD_REQUEST, message);
-    }
-
-    @ExceptionHandler(ClientNotFoundException.class)
-    public ResponseEntity<ValidationErrorDTO> handleDemoNotFound(
-            ClientNotFoundException ex
-    ) {
-        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
     @ExceptionHandler(ClientAlreadyExistsException.class)
@@ -122,9 +114,9 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(AccountNotFoundException.class)
+    @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ValidationErrorDTO> handleAccountNotFound(
-            AccountNotFoundException ex
+            EntityNotFoundException ex
     ) {
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
     }
