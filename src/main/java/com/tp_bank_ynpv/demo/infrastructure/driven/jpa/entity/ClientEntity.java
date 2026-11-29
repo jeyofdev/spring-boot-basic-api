@@ -11,10 +11,10 @@ public class ClientEntity {
     @Id
     private String id;
 
-    @Column(nullable = false)
+    @Column(name = "first_name", length = 20, nullable = false)
     private String firstName;
 
-    @Column(nullable = false)
+    @Column(name = "last_name", length = 20, nullable = false)
     private String lastName;
 
     protected ClientEntity() {

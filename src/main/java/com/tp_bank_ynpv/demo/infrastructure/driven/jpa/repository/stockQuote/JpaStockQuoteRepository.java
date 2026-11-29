@@ -74,4 +74,9 @@ public class JpaStockQuoteRepository implements StockQuoteRepository {
 
         return true;
     }
+
+    @Override
+    public boolean existsBySymbolAndCompany(String symbol, String company) {
+        return repository.existsBySymbolAndCompany(symbol, company);
+    }
 }

@@ -9,12 +9,12 @@ import java.util.Optional;
 
 public class ClientRepositoryAdapter implements ClientRepository {
 
-    private final JpaClientRepository jpaClientRepository;
+    private final JpaClientSpringRepository jpaClientSpringRepository;
 
     public ClientRepositoryAdapter(
-            JpaClientRepository jpaClientRepository
+            JpaClientSpringRepository jpaClientSpringRepository
     ) {
-        this.jpaClientRepository = jpaClientRepository;
+        this.jpaClientSpringRepository = jpaClientSpringRepository;
     }
 
     @Override
@@ -25,12 +25,12 @@ public class ClientRepositoryAdapter implements ClientRepository {
                 client.lastName()
         );
 
-        jpaClientRepository.save(entity);
+        jpaClientSpringRepository.save(entity);
     }
 
     @Override
     public boolean updateById(String id, Client client) {
-        return jpaClientRepository.findById(id)
+        return jpaClientSpringRepository.findById(id)
                 .map(entity -> {
                     ClientEntity updated = new ClientEntity(
                             id,
@@ -38,7 +38,7 @@ public class ClientRepositoryAdapter implements ClientRepository {
                             client.lastName()
                     );
 
-                    jpaClientRepository.save(updated);
+                    jpaClientSpringRepository.save(updated);
                     return true;
                 })
                 .orElse(false);
@@ -46,7 +46,7 @@ public class ClientRepositoryAdapter implements ClientRepository {
 
     @Override
     public Optional<Client> findById(String id) {
-        return jpaClientRepository.findById(id)
+        return jpaClientSpringRepository.findById(id)
                 .map(entity -> new Client(
                         entity.getId(),
                         entity.getFirstName(),
@@ -56,7 +56,7 @@ public class ClientRepositoryAdapter implements ClientRepository {
 
     @Override
     public List<Client> findAll() {
-        return jpaClientRepository.findAll()
+        return jpaClientSpringRepository.findAll()
                 .stream()
                 .map(entity -> new Client(
                         entity.getId(),
@@ -68,7 +68,7 @@ public class ClientRepositoryAdapter implements ClientRepository {
 
     @Override
     public boolean existsById(String id) {
-        return jpaClientRepository.existsById(id);
+        return jpaClientSpringRepository.existsById(id);
     }
 
     @Override
@@ -76,7 +76,7 @@ public class ClientRepositoryAdapter implements ClientRepository {
             String firstName,
             String lastName
     ) {
-        return jpaClientRepository
+        return jpaClientSpringRepository
                 .existsByFirstNameAndLastName(firstName, lastName);
     }
 }

@@ -56,7 +56,7 @@ public class ClientController {
                 request.lastName()
         );
 
-        return toDTO(client);
+        return ClientDTO.from(client, List.of());
     }
 
     @PutMapping("/{id}")
@@ -86,7 +86,7 @@ public class ClientController {
     @Operation(summary = "Liste tous les clients")
     @ApiResponse(responseCode = "200", description = "Liste des clients")
     public List<ClientDTO> findAll() {
-        List<ClientDTO> clients = listClients.run()
+        return listClients.run()
                 .stream()
                 .map(client -> {
                     List<Account> accounts = listAccounts.run(client.id());
@@ -94,8 +94,6 @@ public class ClientController {
                     return ClientDTO.from(client, accounts);
                 })
                 .toList();
-
-        return clients;
 
     }
 
@@ -106,14 +104,7 @@ public class ClientController {
         return clientExists.run(id);
     }
 
-    private ClientDTO toDTO(Client client) {
-        return new ClientDTO(
-                client.id(),
-                client.firstName(),
-                client.lastName(),
-                List.of()
-        );
-    }
+
 
     @GetMapping("/{id}")
     @Operation(summary = "Récupérer un client par son identifiant")

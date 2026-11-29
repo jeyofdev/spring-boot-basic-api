@@ -1,10 +1,10 @@
 package com.tp_bank_ynpv.demo.domain.exception;
 
-public class ClientAlreadyExistsException extends RuntimeException {
+public class StockQuoteAlreadyExistsException extends RuntimeException {
     private final String conflictField;
 
 
-    public ClientAlreadyExistsException(String message, String conflictField) {
+    public StockQuoteAlreadyExistsException(String message, String conflictField) {
        super(message);
         this.conflictField = conflictField;
     }

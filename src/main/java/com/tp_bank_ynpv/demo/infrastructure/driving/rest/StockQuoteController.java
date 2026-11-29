@@ -2,8 +2,10 @@ package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
 
 import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
+import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.model.StockQuote;
 import com.tp_bank_ynpv.demo.domain.usecase.stockQuote.*;
+import com.tp_bank_ynpv.demo.infrastructure.driving.dto.client.ClientDTO;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.stockQuote.SaveStockQuoteRequest;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.stockQuote.StockQuoteDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,13 +26,15 @@ public class StockQuoteController {
     private final FindStockQuote findStockQuote;
     private final UpdateStockQuote updateStockQuote;
     private final DeleteStockQuote deleteStockQuote;
+    private final StockQuoteExists stockQuoteExists;
 
-    public StockQuoteController(SaveStockQuote saveStockQuote, ListStockQuote listStockQuotes, FindStockQuote findStockQuote, UpdateStockQuote updateStockQuote, DeleteStockQuote deleteStockQuote) {
+    public StockQuoteController(SaveStockQuote saveStockQuote, ListStockQuote listStockQuotes, FindStockQuote findStockQuote, UpdateStockQuote updateStockQuote, DeleteStockQuote deleteStockQuote, StockQuoteExists stockQuoteExists) {
         this.saveStockQuote = saveStockQuote;
         this.listStockQuotes = listStockQuotes;
         this.findStockQuote = findStockQuote;
         this.updateStockQuote = updateStockQuote;
         this.deleteStockQuote = deleteStockQuote;
+        this.stockQuoteExists = stockQuoteExists;
     }
 
     @PostMapping
@@ -108,5 +112,15 @@ public class StockQuoteController {
         if (!deleted) {
             throw new EntityNotFoundException(id, "Cotation boursière");
         }
+    }
+
+    @GetMapping("/exists")
+    @Operation(summary = "Vérifier si une cotation existe par symbole et entreprise")
+    @ApiResponse(responseCode = "200", description = "Résultat de la vérification")
+    public boolean exists(
+            @RequestParam String symbol,
+            @RequestParam String company
+    ) {
+        return stockQuoteExists.run(symbol, company);
     }
 }

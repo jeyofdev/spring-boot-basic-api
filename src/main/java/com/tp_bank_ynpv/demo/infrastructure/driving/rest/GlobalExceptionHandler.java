@@ -1,8 +1,6 @@
 package com.tp_bank_ynpv.demo.infrastructure.driving.rest;
 
-import com.tp_bank_ynpv.demo.domain.exception.AccountAlreadyExistsException;
-import com.tp_bank_ynpv.demo.domain.exception.ClientAlreadyExistsException;
-import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
+import com.tp_bank_ynpv.demo.domain.exception.*;
 import com.tp_bank_ynpv.demo.infrastructure.driving.dto.error.ValidationErrorDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,16 +33,16 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.BAD_REQUEST, message);
     }
 
-    @ExceptionHandler(ClientAlreadyExistsException.class)
+    @ExceptionHandler(EntityAlreadyExistsException.class)
     public ResponseEntity<ValidationErrorDTO> handleDemoExists(
-            ClientAlreadyExistsException ex
+            EntityAlreadyExistsException ex
     ) {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage());
     }
 
-    @ExceptionHandler(AccountAlreadyExistsException.class)
+    @ExceptionHandler(StockQuoteAlreadyExistsException.class)
     public ResponseEntity<ValidationErrorDTO> handleDemoExists(
-            AccountAlreadyExistsException ex
+            StockQuoteAlreadyExistsException ex
     ) {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage());
     }

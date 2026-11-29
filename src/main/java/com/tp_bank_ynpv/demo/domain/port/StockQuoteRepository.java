@@ -15,4 +15,7 @@ public interface StockQuoteRepository {
     List<StockQuote> findAll();
 
     boolean deleteById(String id);
+
+    boolean existsBySymbolAndCompany(String symbol, String company);
+
 }

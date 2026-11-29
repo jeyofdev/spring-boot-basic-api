@@ -1,10 +1,10 @@
 package com.tp_bank_ynpv.demo.domain.exception;
 
-public class AccountAlreadyExistsException extends RuntimeException {
+public class EntityAlreadyExistsException extends RuntimeException {
     private final String conflictField;
 
 
-    public AccountAlreadyExistsException(String message, String conflictField) {
+    public EntityAlreadyExistsException(String message, String conflictField) {
        super(message);
         this.conflictField = conflictField;
     }

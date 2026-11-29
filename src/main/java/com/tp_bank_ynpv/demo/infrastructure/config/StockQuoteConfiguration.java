@@ -41,4 +41,11 @@ public class StockQuoteConfiguration {
     ) {
         return new DeleteStockQuote(repository);
     }
+
+    @Bean
+    public StockQuoteExists stockQuoteExists(
+            StockQuoteRepository repository
+    ) {
+        return new StockQuoteExists(repository);
+    }
 }

@@ -1,4 +1,4 @@
-package com.tp_bank_ynpv.demo.infrastructure.application.config;
+package com.tp_bank_ynpv.demo.infrastructure.config;
 
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 import com.tp_bank_ynpv.demo.domain.port.PasswordVerifier;
@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class UseCaseConfiguration {
+public class ClientConfiguration {
     @Bean
     SaveClient saveClient(ClientRepository clientRepository) {
         return new SaveClient(clientRepository);
@@ -33,21 +33,4 @@ public class UseCaseConfiguration {
     FindClient findClient(ClientRepository clientRepository) {
         return new FindClient(clientRepository);
     }
-
-    @Bean
-    public RegisterUser registerUser(ClientRepository clientRepository, UserRepository userRepository) {
-        return new RegisterUser(
-                clientRepository,
-                userRepository
-        );
-    }
-
-    @Bean
-    public LoginUser loginUser(
-            UserRepository userRepository,
-            PasswordVerifier passwordVerifier
-    ) {
-        return new LoginUser(userRepository, passwordVerifier);
-    }
-
 }

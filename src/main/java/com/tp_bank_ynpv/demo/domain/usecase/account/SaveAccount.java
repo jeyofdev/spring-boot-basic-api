@@ -1,7 +1,7 @@
 package com.tp_bank_ynpv.demo.domain.usecase.account;
 
 import com.github.f4b6a3.ulid.UlidCreator;
-import com.tp_bank_ynpv.demo.domain.exception.AccountAlreadyExistsException;
+import com.tp_bank_ynpv.demo.domain.exception.EntityAlreadyExistsException;
 import com.tp_bank_ynpv.demo.domain.exception.EntityNotFoundException;
 import com.tp_bank_ynpv.demo.domain.model.Account;
 import com.tp_bank_ynpv.demo.domain.port.AccountRepository;
@@ -34,7 +34,10 @@ public class SaveAccount {
         }
 
         if (accountRepository.existsByClientId(clientId)) {
-            throw new AccountAlreadyExistsException(clientId, "");
+            throw new EntityAlreadyExistsException(
+                    "Ce compte existe déjà",
+                    "type"
+            );
         }
 
         Account account = new Account(
