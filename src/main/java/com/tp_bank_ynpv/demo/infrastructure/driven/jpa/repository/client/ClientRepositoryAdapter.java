@@ -3,10 +3,12 @@ package com.tp_bank_ynpv.demo.infrastructure.driven.jpa.repository.client;
 import com.tp_bank_ynpv.demo.domain.model.Client;
 import com.tp_bank_ynpv.demo.domain.port.ClientRepository;
 import com.tp_bank_ynpv.demo.infrastructure.driven.jpa.entity.ClientEntity;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class ClientRepositoryAdapter implements ClientRepository {
 
     private final JpaClientSpringRepository jpaClientSpringRepository;

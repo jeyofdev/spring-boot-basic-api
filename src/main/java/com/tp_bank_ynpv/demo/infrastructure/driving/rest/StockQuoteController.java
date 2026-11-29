@@ -80,7 +80,7 @@ public class StockQuoteController {
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     @Operation(summary = "Modifier une cotation boursière")
-    @ApiResponse(responseCode = "204", description = "Cotation modifiée")
+    @ApiResponse(responseCode = "200", description = "Cotation modifiée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Cotation introuvable")
     public StockQuoteDTO update(
